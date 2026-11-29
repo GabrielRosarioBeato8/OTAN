@@ -172,17 +172,17 @@
       "players": [
         {
           "name": "V Λ L Σ N ッ",
-          "points": 1405830
+          "points": 1405830,
+          "display_name": "V Λ L Σ N ッ TOP 2 LAST EVENT"
         },
         {
           "name": "Félix Gabriel",
-          "points": 1222989,
-          "display_name": "Félix Gabriel EX TOP"
+          "points": 1222989
         },
         {
           "name": "Resurgentee",
           "points": 1059766,
-          "display_name": "Resurgentee TOP 3 LAST EVENT"
+          "display_name": "Resurgentee EX TOP"
         },
         {
           "name": "destro",
@@ -214,16 +214,17 @@
         },
         {
           "name": "wing",
-          "points": 0
+          "points": 0,
+          "display_name": "wing TOP 1 LAST EVENT"
         },
         {
           "name": "ÊŘŇËŞŢØ",
-          "points": 0
+          "points": 0,
+          "display_name": "ÊŘŇËŞŢØ TOP 3 LAST EVENT"
         },
         {
           "name": "SIRED",
-          "points": 0,
-          "display_name": "SIRED EX TOP"
+          "points": 0
         },
         {
           "name": "りﾉ丂ムﾑ乇ﾑ",
@@ -248,7 +249,7 @@
         {
           "name": "MAVU",
           "points": 0,
-          "display_name": "MAVU TOP 1 LAST EVENT (F)"
+          "display_name": "MAVU EX TOP (F)"
         },
         {
           "name": "-KAERION-",
@@ -269,7 +270,7 @@
         {
           "name": "Boot",
           "points": 0,
-          "display_name": "Boot TOP 2 LAST EVENT"
+          "display_name": "Boot EX TOP"
         },
         {
           "name": "Gamer366",
