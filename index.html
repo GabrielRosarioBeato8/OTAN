@@ -401,6 +401,8 @@ async function cargarHistorial(){
   if(corteNomadasPrevio?.players?.length)registros.push({titulo:corteNomadasPrevio.title,fecha:corteNomadasPrevio.saved_on,players:corteNomadasPrevio.players.map(p=>({name:p.display_name||p.name,points:Number(p.points)||0})),clase:'Respaldo antes de actualizar los puntos'});
   const nomadasPrevia21=await fetch('./data/history/nomadas-2026-11-21-previa.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
   if(nomadasPrevia21?.players?.length)registros.push({titulo:nomadasPrevia21.title,fecha:nomadasPrevia21.saved_on,players:nomadasPrevia21.players.map(p=>({name:p.display_name||p.name,points:Number(p.points)||0})),clase:'Respaldo antes de iniciar la nueva tabla de Nómadas'});
+  const samuraisCierre27=await fetch('./data/history/samurais-2026-11-27-final.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(samuraisCierre27?.players?.length)registros.push({titulo:samuraisCierre27.title,fecha:samuraisCierre27.saved_on,players:samuraisCierre27.players.map(p=>({name:p.display_name||p.name,points:Number(p.points)||0})),clase:'Clasificación final archivada'});
   const samuraisPrevioCierre=await fetch('./data/history/samurais-2026-11-29-previa-final.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
   if(samuraisPrevioCierre?.players?.length)registros.push({titulo:samuraisPrevioCierre.title,fecha:samuraisPrevioCierre.saved_on,players:samuraisPrevioCierre.players.map(p=>({name:p.display_name||p.name,points:Number(p.points)||0})),clase:'Respaldo antes de cargar los puntos finales de Samuráis'});
   const samuraisPrevia27=await fetch('./data/history/samurais-2026-11-27-previa.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
