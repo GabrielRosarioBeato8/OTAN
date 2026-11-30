@@ -234,22 +234,6 @@ function countMonthlyMedals(results,month){
  }
  return counts;
 }
-function renderMonthlyMedals(name){
- const tally=monthlyMedals.get(name);
- if(!tally)return '';
- const medals=medalLeagues.filter(tier=>tally.leagues.has(tier)).map(tier=>{
-  const count=tally.leagues.get(tier);
-  const label=tier+' ×'+count;
-  return `<span class="monthly-medal medal-${tier.toLowerCase()}" role="img" aria-label="${label}" title="${label}"><span class="monthly-medal-icon" aria-hidden="true"><i></i></span><span aria-hidden="true">×${count}</span></span>`;
- });
- const emblems=tally.podium.flatMap((count,index)=>{
-  if(!count)return [];
-  const rank=index+1;
-  const label='TOP '+rank+' de la alianza ×'+count;
-  return `<span class="monthly-podium-emblem top-${rank}" role="img" aria-label="${label}" title="${label}"><img src="${podiumEmblems[index]}" alt="" width="26" height="26"><span aria-hidden="true">×${count}</span></span>`;
- });
- return `<span class="monthly-medals" tabindex="0" role="group" aria-label="Medallas acumuladas del mes">${medals.join('')}${emblems.join('')}</span>`;
-}
 const rankingRow=({x,i},total)=>`<tr class="${league(i).toLowerCase()} ${i<3?'top'+(i+1):''}"><td>${i+1}</td><td>${x[0].replaceAll('&','&amp;').replaceAll('<','&lt;')}</td><td>${fmt(x[1])}</td><td>${league(i)}</td><td>${total?(x[1]/total*100).toFixed(1).replace('.',','):0}%</td><td>${x[1]?'ACTIVO':'SIN PUNTOS'}</td></tr>`;
 function matchNomadsRowSpacing(rows,visible){
  const table=rows.closest('table');
@@ -273,13 +257,8 @@ function matchNomadsRowSpacing(rows,visible){
   if(row.getBoundingClientRect().height>height)row.cells[1].style.lineHeight=getComputedStyle(row.cells[1]).fontSize;
  });
 }
-function render(){const ev=eventos[actual];const jugadores=[...ev.datos].sort((a,b)=>b[1]-a[1]);total=jugadores.reduce((s,x)=>s+x[1],0);const activos=jugadores.filter(x=>x[1]>0).length;document.querySelector('.banner').style.background=ev.color;document.querySelector('.banner').style.color=ev.texto||'#ffffff';document.querySelector('#eventTitle').textContent=ev.titulo;document.querySelector('#dataStatus').textContent=ev.datos.length?'Clasificación cargada de datos verificados.':'Aún no se han cargado datos verificados de '+actual+'.';let q=document.querySelector('#search').value.toLowerCase();const rows=document.querySelector('#rows');const visibles=jugadores.map((x,i)=>({x,i})).filter(o=>o.x[0].toLowerCase().includes(q));rows.innerHTML=jugadores.length?visibles.map(entry=>rankingRow(entry,total)).join(''):'<tr><td colspan="6" style="text-align:center;padding:30px;background:#e8f1f9">Aún no hay datos para este evento.</td></tr>';if(actual==='SAMURÁIS')visibles.forEach(({x},i)=>{
- const cell=rows.rows[i].cells[1];
- cell.insertAdjacentHTML('beforeend',renderMonthlyMedals(x[2]??x[0]));
- const strip=cell.querySelector('.monthly-medals');
- if(strip)strip.style.maxWidth=Math.max(28,cell.getBoundingClientRect().right-strip.getBoundingClientRect().left-3)+'px';
-});if(actual==='CUERVOS')matchNomadsRowSpacing(rows,visibles);const stats=[['MIEMBROS',jugadores.length],['PROMEDIO',activos?fmt(Math.round(total/activos)):'—'],['LÍDER DEL TOP',jugadores.length?jugadores[0][0].replace(/\s+PAPI DE PAPIS$/i,'').replace(/\s+TOP\s+\d+\s+LAST\s+EVENT.*$/i,'').replace(/\s+EX\s+TOP(?:\s*\([^)]*\))?$/i,''):'—'],['ACTIVOS',activos],['CAPACIDAD',65],['EVENTO',actual],['PUNTOS OTAN',fmt(total)]];document.querySelector('#topstats').innerHTML=stats.map((s,i)=>`<div class="stat"><label>${s[0]}</label><strong ${i===2?'class="leader"':''}>${s[1]}</strong></div>`).join('');}
-window.addEventListener('resize',()=>{if(actual==='CUERVOS'||actual==='SAMURÁIS')render();});
+function render(){const ev=eventos[actual];const jugadores=[...ev.datos].sort((a,b)=>b[1]-a[1]);total=jugadores.reduce((s,x)=>s+x[1],0);const activos=jugadores.filter(x=>x[1]>0).length;document.querySelector('.banner').style.background=ev.color;document.querySelector('.banner').style.color=ev.texto||'#ffffff';document.querySelector('#eventTitle').textContent=ev.titulo;document.querySelector('#dataStatus').textContent=ev.datos.length?'Clasificación cargada de datos verificados.':'Aún no se han cargado datos verificados de '+actual+'.';let q=document.querySelector('#search').value.toLowerCase();const rows=document.querySelector('#rows');const visibles=jugadores.map((x,i)=>({x,i})).filter(o=>o.x[0].toLowerCase().includes(q));rows.innerHTML=jugadores.length?visibles.map(entry=>rankingRow(entry,total)).join(''):'<tr><td colspan="6" style="text-align:center;padding:30px;background:#e8f1f9">Aún no hay datos para este evento.</td></tr>';if(actual==='CUERVOS')matchNomadsRowSpacing(rows,visibles);const stats=[['MIEMBROS',jugadores.length],['PROMEDIO',activos?fmt(Math.round(total/activos)):'—'],['LÍDER DEL TOP',jugadores.length?jugadores[0][0].replace(/\s+PAPI DE PAPIS$/i,'').replace(/\s+TOP\s+\d+\s+LAST\s+EVENT.*$/i,'').replace(/\s+EX\s+TOP(?:\s*\([^)]*\))?$/i,''):'—'],['ACTIVOS',activos],['CAPACIDAD',65],['EVENTO',actual],['PUNTOS OTAN',fmt(total)]];document.querySelector('#topstats').innerHTML=stats.map((s,i)=>`<div class="stat"><label>${s[0]}</label><strong ${i===2?'class="leader"':''}>${s[1]}</strong></div>`).join('');}
+window.addEventListener('resize',()=>{if(actual==='CUERVOS')render();});
 document.querySelector('#search').addEventListener('input',render);document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['ranking','history','stats','fisura','baseFisura','escuadrones','honor','en-paloma'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));const banner=document.querySelector('.banner');if(b.dataset.tab==='stats'){banner.style.background='#213d5b';banner.style.color='#ffffff';document.querySelector('#eventTitle').textContent='LIGA DE REINO';}else if(b.dataset.tab==='en-paloma'){banner.style.background='#20784b';banner.style.color='#ffffff';document.querySelector('#eventTitle').textContent='ZEE TAKE · EN PALOMA';}else if(b.dataset.tab==='honor'){banner.style.background='#482329';banner.style.color='#ffe6b7';document.querySelector('#eventTitle').textContent='CLASIFICACIÓN DE HONOR';}else if(b.dataset.tab==='history'){banner.style.background='#ead0b0';banner.style.color='#49321f';document.querySelector('#eventTitle').textContent='INVASIÓN SAMURÁI';}else{banner.style.background=eventos[actual].color;banner.style.color=eventos[actual].texto||'#ffffff';document.querySelector('#eventTitle').textContent=eventos[actual].titulo;}}));document.querySelector('#event').addEventListener('change',e=>{actual=e.target.value;document.querySelector('#search').value='';render()});render();
 const ids={'SAMURÁIS':'samurai','NÓMADAS':'nomads','EXTRANJEROS':'foreigners','CUERVOS':'ravens'};
 function nombreConInsignia(nombre){return nombre;}
@@ -332,7 +311,6 @@ function renderKingdomLeague(){
 function selectMedalMonth(){
  monthlyMedals=countMonthlyMedals(officialResults,monthPicker.value);
  renderKingdomLeague();
- if(actual==='SAMURÁIS')render();
 }
 function showOfficialHistory(results){
  const list=document.querySelector('#official-history-list');
