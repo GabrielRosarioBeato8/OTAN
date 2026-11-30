@@ -1,7 +1,7 @@
 {
   "game": "e4k",
   "server": "EmpirefourkingdomsExGG_2",
-  "updated_at": "2026-11-30T00:56:00.637Z",
+  "updated_at": "2026-11-30T02:40:01.343Z",
   "events": {
     "samurai": {
       "players": [
@@ -171,117 +171,72 @@
     "nomads": {
       "players": [
         {
-          "name": "V Λ L Σ N ッ",
-          "points": 1405830,
-          "display_name": "V Λ L Σ N ッ TOP 2 LAST EVENT"
+          "name": "-KAERION-",
+          "points": 1567156
+        },
+        {
+          "name": "Resurgentee",
+          "points": 1532286
         },
         {
           "name": "Félix Gabriel",
           "points": 1222989
         },
         {
-          "name": "Resurgentee",
-          "points": 1059766,
-          "display_name": "Resurgentee EX TOP"
+          "name": "-ZEUS-",
+          "points": 1033418
         },
         {
           "name": "destro",
-          "points": 503580
-        },
-        {
-          "name": "CENIZA",
-          "points": 401503
+          "points": 504727
         },
         {
           "name": "O T A N",
-          "points": 313541
-        },
-        {
-          "name": "sanchez",
-          "points": 246262
-        },
-        {
-          "name": "spraj",
-          "points": 181330
-        },
-        {
-          "name": "SULTHAN ASHIQ",
-          "points": 36410
-        },
-        {
-          "name": "super insecto",
-          "points": 10019
-        },
-        {
-          "name": "wing",
-          "points": 0,
-          "display_name": "wing TOP 1 LAST EVENT"
-        },
-        {
-          "name": "ÊŘŇËŞŢØ",
-          "points": 0,
-          "display_name": "ÊŘŇËŞŢØ TOP 3 LAST EVENT"
-        },
-        {
-          "name": "SIRED",
-          "points": 0
-        },
-        {
-          "name": "りﾉ丂ムﾑ乇ﾑ",
-          "points": 0
-        },
-        {
-          "name": "spinspin",
-          "points": 0
-        },
-        {
-          "name": "tongui.",
-          "points": 0
-        },
-        {
-          "name": "La sombra",
-          "points": 0
-        },
-        {
-          "name": "Gojo Satoru",
-          "points": 0
-        },
-        {
-          "name": "MAVU",
-          "points": 0,
-          "display_name": "MAVU EX TOP (F)"
-        },
-        {
-          "name": "-KAERION-",
-          "points": 0
-        },
-        {
-          "name": "Félix Gab II",
-          "points": 0
+          "points": 418574
         },
         {
           "name": "lord erick",
-          "points": 0
+          "points": 253781
         },
         {
-          "name": "RETAKE",
-          "points": 0
+          "name": "sanchez",
+          "points": 252215
         },
         {
-          "name": "Boot",
-          "points": 0,
-          "display_name": "Boot EX TOP"
-        },
-        {
-          "name": "Gamer366",
-          "points": 0
+          "name": "spraj",
+          "points": 181330,
+          "display_name": "spraj TOP 3 LAST EVENT"
         },
         {
           "name": "-Barines-",
-          "points": 0
+          "points": 165602
         },
         {
-          "name": "K1ller666",
+          "name": "super insecto",
+          "points": 125575
+        },
+        {
+          "name": "SULTHAN ASHIQ",
+          "points": 79296
+        },
+        {
+          "name": "wing",
+          "points": 73033
+        },
+        {
+          "name": "Gamer366",
+          "points": 10765
+        },
+        {
+          "name": "Ricardoo1y02",
+          "points": 8460
+        },
+        {
+          "name": "Fred000",
+          "points": 113
+        },
+        {
+          "name": "SIRED",
           "points": 0
         },
         {
@@ -289,39 +244,12 @@
           "points": 0
         },
         {
-          "name": "The Mad King",
-          "points": 0
+          "name": "MAVU",
+          "points": 0,
+          "display_name": "MAVU TOP 1 LAST EVENT"
         },
         {
           "name": "MINUS ONE",
-          "points": 0
-        },
-        {
-          "name": "Lutter",
-          "points": 0
-        },
-        {
-          "name": "NMR",
-          "points": 0
-        },
-        {
-          "name": "-ZEUS-",
-          "points": 0
-        },
-        {
-          "name": "Joffre GS",
-          "points": 0
-        },
-        {
-          "name": "TUNDRA",
-          "points": 0
-        },
-        {
-          "name": "Fred000",
-          "points": 0
-        },
-        {
-          "name": "MOAN",
           "points": 0
         },
         {
@@ -329,23 +257,51 @@
           "points": 0
         },
         {
-          "name": "Juanmi",
-          "points": 0
-        },
-        {
-          "name": "A Little Death",
-          "points": 0
+          "name": "Lutter",
+          "points": 0,
+          "display_name": "Lutter EX TOP"
         },
         {
           "name": "Gamboaa",
           "points": 0
         },
         {
+          "name": "Juanmi",
+          "points": 0
+        },
+        {
+          "name": "La sombra",
+          "points": 0,
+          "display_name": "La sombra EX TOP"
+        },
+        {
+          "name": "ÊŘŇËŞŢØ",
+          "points": 0,
+          "display_name": "ÊŘŇËŞŢØ TOP 2 LAST EVENT"
+        },
+        {
           "name": "DragoșDr",
           "points": 0
         },
         {
+          "name": "Félix Gab II",
+          "points": 0
+        },
+        {
+          "name": "Gojo Satoru",
+          "points": 0
+        },
+        {
+          "name": "tongui.",
+          "points": 0,
+          "display_name": "tongui. EX TOP"
+        },
+        {
           "name": "BlastM",
+          "points": 0
+        },
+        {
+          "name": "りﾉ丂ムﾑ乇ﾑ",
           "points": 0
         },
         {
@@ -353,13 +309,13 @@
           "points": 0
         },
         {
-          "name": "Ricardoo1y02",
+          "name": "The Mad King",
           "points": 0
         }
       ],
-      "source": "Jugadores_OTAN (78).csv",
+      "source": "viflixu7.csv",
       "data_type": "snapshot",
-      "note": "Puntajes de los 10 jugadores incluidos en el CSV. Los otros 35 miembros figuran con 0 mientras se registran sus puntajes de este evento."
+      "note": "Último corte del CSV del 29 de noviembre, con las insignias del cierre de Samuráis."
     },
     "foreigners": {
       "players": [
