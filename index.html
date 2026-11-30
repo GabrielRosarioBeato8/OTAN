@@ -395,6 +395,8 @@ async function cargarHistorial(){
   if(nomadasPreviaFinal24?.players?.length)registros.push({titulo:nomadasPreviaFinal24.title,fecha:nomadasPreviaFinal24.saved_on,players:nomadasPreviaFinal24.players.map(p=>({name:p.display_name||p.name,points:Number(p.points)||0})),clase:'Respaldo antes de cargar el puntaje final de Nómadas'});
   const cuervosPrevia24=await fetch('./data/history/cuervos-2026-11-24-previa.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
   if(cuervosPrevia24?.players?.length)registros.push({titulo:cuervosPrevia24.title,fecha:cuervosPrevia24.saved_on,players:cuervosPrevia24.players.map(p=>({name:p.display_name||p.name,points:Number(p.points)||0})),clase:'Respaldo antes de iniciar la nueva tabla de Cuervos'});
+  const cuervosCorteArchivado=await fetch('./data/history/cuervos-2026-11-26-corte-archivado.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(cuervosCorteArchivado?.players?.length)registros.push({titulo:cuervosCorteArchivado.title,fecha:cuervosCorteArchivado.saved_on,players:cuervosCorteArchivado.players.map(p=>({name:p.display_name||p.name,points:Number(p.points)||0})),clase:'Corte archivado'});
   const cuervosPrevia27=await fetch('./data/history/cuervos-2026-11-27-previa.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
   if(cuervosPrevia27?.players?.length)registros.push({titulo:cuervosPrevia27.title,fecha:cuervosPrevia27.saved_on,players:cuervosPrevia27.players.map(p=>({name:p.display_name||p.name,points:Number(p.points)||0})),clase:'Respaldo antes de iniciar la nueva tabla de Cuervos'});
   const nomadasFinalPrevio17=await fetch('./data/history/nomadas-2026-11-17-previa-final.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
