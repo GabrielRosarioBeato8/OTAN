@@ -1,0 +1,331 @@
+{
+  "alliance": "Zee Take",
+  "date": "2026-11-26",
+  "players": [
+    {
+      "position": 1,
+      "name": "...JoKeR...",
+      "inBird": false
+    },
+    {
+      "position": 2,
+      "name": "Maverick.",
+      "inBird": true
+    },
+    {
+      "position": 3,
+      "name": "Peterson",
+      "inBird": true
+    },
+    {
+      "position": 4,
+      "name": "MadMaxx",
+      "inBird": true
+    },
+    {
+      "position": 5,
+      "name": "-nemo-",
+      "inBird": true
+    },
+    {
+      "position": 6,
+      "name": "EatBeanFartBig",
+      "inBird": false
+    },
+    {
+      "position": 7,
+      "name": "-DeathKing-",
+      "inBird": false
+    },
+    {
+      "position": 8,
+      "name": "-Cankesz-",
+      "inBird": true
+    },
+    {
+      "position": 9,
+      "name": "Ițu",
+      "inBird": true
+    },
+    {
+      "position": 10,
+      "name": "Doar eu xD",
+      "inBird": false
+    },
+    {
+      "position": 11,
+      "name": "-Zee-",
+      "inBird": false
+    },
+    {
+      "position": 12,
+      "name": "IMaster",
+      "inBird": false
+    },
+    {
+      "position": 13,
+      "name": "-BabaYaga-",
+      "inBird": true
+    },
+    {
+      "position": 14,
+      "name": "Daneris",
+      "inBird": true
+    },
+    {
+      "position": 15,
+      "name": "zsoltivokcs",
+      "inBird": true
+    },
+    {
+      "position": 16,
+      "name": "cyocos1",
+      "inBird": true
+    },
+    {
+      "position": 17,
+      "name": "King Justin",
+      "inBird": true
+    },
+    {
+      "position": 18,
+      "name": "Aret",
+      "inBird": true
+    },
+    {
+      "position": 19,
+      "name": "pis2",
+      "inBird": true
+    },
+    {
+      "position": 20,
+      "name": "NeilV",
+      "inBird": true
+    },
+    {
+      "position": 21,
+      "name": "hape666",
+      "inBird": true
+    },
+    {
+      "position": 22,
+      "name": "Sir Zee",
+      "inBird": true
+    },
+    {
+      "position": 23,
+      "name": "Mambo",
+      "inBird": true
+    },
+    {
+      "position": 24,
+      "name": "Matias G",
+      "inBird": true
+    },
+    {
+      "position": 25,
+      "name": "Juanma",
+      "inBird": true
+    },
+    {
+      "position": 26,
+      "name": "abnermendez",
+      "inBird": true
+    },
+    {
+      "position": 27,
+      "name": "Jonaiker.",
+      "inBird": true
+    },
+    {
+      "position": 28,
+      "name": "N3YMAR",
+      "inBird": true
+    },
+    {
+      "position": 29,
+      "name": "EatPussiBeHappy",
+      "inBird": true
+    },
+    {
+      "position": 30,
+      "name": "-DeathWish-",
+      "inBird": true
+    },
+    {
+      "position": 31,
+      "name": "-Ștefan",
+      "inBird": true
+    },
+    {
+      "position": 32,
+      "name": "- P - A - Z -",
+      "inBird": false
+    },
+    {
+      "position": 33,
+      "name": "Adelin",
+      "inBird": true
+    },
+    {
+      "position": 34,
+      "name": "nobody1",
+      "inBird": true
+    },
+    {
+      "position": 35,
+      "name": "Riki",
+      "inBird": true
+    },
+    {
+      "position": 36,
+      "name": "Lexander",
+      "inBird": false
+    },
+    {
+      "position": 37,
+      "name": "Bear",
+      "inBird": true
+    },
+    {
+      "position": 38,
+      "name": "SimonZe",
+      "inBird": true
+    },
+    {
+      "position": 39,
+      "name": "IGNAT FR",
+      "inBird": true
+    },
+    {
+      "position": 40,
+      "name": "-SAETA-",
+      "inBird": true
+    },
+    {
+      "position": 41,
+      "name": "TENEBRA",
+      "inBird": true
+    },
+    {
+      "position": 42,
+      "name": "Rey Rathalos",
+      "inBird": true
+    },
+    {
+      "position": 43,
+      "name": "Makak",
+      "inBird": true
+    },
+    {
+      "position": 44,
+      "name": "MatyG",
+      "inBird": true
+    },
+    {
+      "position": 45,
+      "name": "Lord Berserkers",
+      "inBird": true
+    },
+    {
+      "position": 46,
+      "name": "Z.s.ú",
+      "inBird": true
+    },
+    {
+      "position": 47,
+      "name": "Tsolag II",
+      "inBird": true
+    },
+    {
+      "position": 48,
+      "name": "AKHILLEUSZ",
+      "inBird": false
+    },
+    {
+      "position": 49,
+      "name": "Fire Beast",
+      "inBird": false
+    },
+    {
+      "position": 50,
+      "name": "-Sveto-",
+      "inBird": false
+    },
+    {
+      "position": 51,
+      "name": "-KILLSHOT-",
+      "inBird": true
+    },
+    {
+      "position": 52,
+      "name": "WINTERZ",
+      "inBird": true
+    },
+    {
+      "position": 53,
+      "name": "ct3fah",
+      "inBird": true
+    },
+    {
+      "position": 54,
+      "name": "AeonFlux",
+      "inBird": true
+    },
+    {
+      "position": 55,
+      "name": "Alpha Vampire",
+      "inBird": true
+    },
+    {
+      "position": 56,
+      "name": "ja první prvni",
+      "inBird": true
+    },
+    {
+      "position": 57,
+      "name": "Xenomorph",
+      "inBird": true
+    },
+    {
+      "position": 58,
+      "name": "Arrow7",
+      "inBird": true
+    },
+    {
+      "position": 59,
+      "name": "Moonrise",
+      "inBird": true
+    },
+    {
+      "position": 60,
+      "name": "BJ0RN",
+      "inBird": false
+    },
+    {
+      "position": 61,
+      "name": "Baker",
+      "inBird": false
+    },
+    {
+      "position": 62,
+      "name": "geo han back",
+      "inBird": false
+    },
+    {
+      "position": 63,
+      "name": "Fizzle Bomber",
+      "inBird": false
+    },
+    {
+      "position": 64,
+      "name": "Mac",
+      "inBird": true
+    },
+    {
+      "position": 65,
+      "name": "The Praetorian",
+      "inBird": true
+    }
+  ]
+}
