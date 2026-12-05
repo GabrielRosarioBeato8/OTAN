@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark Lords | Tablas de eventos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17131d;color:#f6eff8;font:1rem system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:clamp(1rem,5vw,3rem)}
+a{color:#ead1f8}
+header{padding:2rem 0;border-bottom:1px solid #6e536f}
+h1{margin:.6rem 0 0;font:700 clamp(2.5rem,8vw,5rem) Georgia,serif}
+header p{margin:.5rem 0;color:#d6b9dd}
+section{margin-top:1.5rem}
+.controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}
+label{display:grid;gap:.35rem}
+input,select{max-width:100%;border:1px solid #7f6385;border-radius:.4rem;background:#2a2132;color:inherit;padding:.6rem;font:inherit}
+input::file-selector-button{margin-right:.5rem}
+#status{color:#e3cae7}
+.table-wrap{overflow:auto;border:1px solid #6e536f;border-radius:.5rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.7rem;text-align:left;border-bottom:1px solid #523e57}
+th{background:#3b2946}
+th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:#25202d}
+tbody tr[data-rank="1"]{color:#ffe597;background:#3a3025}
+tbody tr[data-rank="2"]{color:#e2e7f1;background:#30313b}
+tbody tr[data-rank="3"]{color:#ffc49a;background:#3e2b28}
+</style>
+</head>
+<body>
+<main>
+<a href="./">OTAN Imperial</a>
+<header>
+<h1>Dark Lords</h1>
+<p>Clasificación por evento</p>
+</header>
+<section class="controls" aria-label="Datos del evento">
+<label>Evento
+<select id="event"><option>Samuráis</option><option>Nómadas</option><option>Extranjeros</option><option>Cuervos</option></select>
+</label>
+<label>Archivo CSV
+<input id="file" type="file" accept=".csv,text/csv">
+</label>
+</section>
+<p id="status" role="status"></p>
+<div class="table-wrap">
+<table aria-label="Clasificación Dark Lords">
+<thead><tr><th scope="col">Posición</th><th scope="col">Jugador</th><th scope="col">Puntos</th></tr></thead>
+<tbody id="ranking"></tbody>
+</table>
+</div>
+</main>
+<script>
+const eventSelect = document.querySelector('#event');
+const fileInput = document.querySelector('#file');
+const ranking = document.querySelector('#ranking');
+const status = document.querySelector('#status');
+const rankings = new Map();
+
+function parseCsv(csv) {
+  const separator = [';', '\t', ','].find(mark => csv.split(/\r?\n/, 1)[0].includes(mark)) || ',';
+  const records = [];
+  let row = [];
+  let field = '';
+  let quoted = false;
+  for (let i = 0; i < csv.length; i++) {
+    const char = csv[i];
+    if (char === '"') {
+      if (quoted && csv[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (quoted || (char !== separator && char !== '\n' && char !== '\r')) {
+      field += char;
+    } else {
+      row.push(field.trim());
+      field = '';
+      if (char !== separator) {
+        records.push(row);
+        row = [];
+        if (char === '\r' && csv[i + 1] === '\n') i++;
+      }
+    }
+  }
+  if (quoted) throw new Error('El CSV contiene un campo con comillas sin cerrar.');
+  records.push([...row, field.trim()]);
+  return records.filter(record => record.some(Boolean));
+}
+
+function readRanking(csv) {
+  const [header = [], ...records] = parseCsv(csv.replace(/^\uFEFF/, ''));
+  const columns = header.map(cell => cell.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
+  const playerColumn = columns.findIndex(cell => /^(jugador(?:es)?|nombre(?: del jugador)?|player(?: name)?|name|miembro|member|usuario)$/.test(cell));
+  const pointsColumn = columns.findIndex(cell => /^(puntos(?: del evento)?|points|puntaje|puntuacion|score|gloria|glory)$/.test(cell));
+  if (playerColumn < 0 || pointsColumn < 0) {
+    throw new Error('El CSV debe incluir columnas de jugador y puntos.');
+  }
+  const players = new Map();
+  for (const [index, row] of records.entries()) {
+    const name = row[playerColumn];
+    const rawPoints = row[pointsColumn] ?? '';
+    const integer = /^(?:\d+|\d{1,3}(?:[.,\s]\d{3})+)$/.test(rawPoints);
+    const points = Number(rawPoints.replace(/[.,\s]/g, ''));
+    if (!name || !integer || !Number.isSafeInteger(points)) {
+      throw new Error('Revisa el jugador y los puntos en la fila de datos ' + (index + 1) + '.');
+    }
+    const key = name.toLowerCase();
+    if (!players.has(key) || players.get(key).points < points) players.set(key, {name, points});
+  }
+  if (!players.size) throw new Error('El CSV no contiene jugadores.');
+  return [...players.values()].sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
+}
+
+function render() {
+  const players = rankings.get(eventSelect.value) ?? [];
+  ranking.replaceChildren();
+  players.forEach(({name, points}, index) => {
+    const row = ranking.insertRow();
+    row.dataset.rank = index + 1;
+    for (const value of [index + 1, name, points]) row.insertCell().textContent = value;
+  });
+  status.textContent = players.length
+    ? players.length + (players.length === 1 ? ' jugador · ' : ' jugadores · ') + eventSelect.value
+    : 'Carga un CSV de Dark Lords con los jugadores y sus puntos.';
+}
+
+eventSelect.addEventListener('change', render);
+fileInput.addEventListener('change', async () => {
+  const [file] = fileInput.files;
+  if (!file) return;
+  const event = eventSelect.value;
+  fileInput.disabled = true;
+  try {
+    rankings.set(event, readRanking(await file.text()));
+    render();
+  } catch (error) {
+    status.textContent = error.message;
+  } finally {
+    fileInput.value = '';
+    fileInput.disabled = false;
+  }
+});
+
+render();
+</script>
+</body>
+</html>
