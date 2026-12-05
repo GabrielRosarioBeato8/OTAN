@@ -1,32 +1,35 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dark Lords | Tablas de eventos</title>
+<title>Dark Lords | Event Rankings</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#17131d;color:#f6eff8;font:1rem system-ui,sans-serif}
+:root{color-scheme:dark;--ink:#f5e9d5;--gold:#e6c785;--line:#755b3b}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#362323 0%,#16171a 62%);color:var(--ink);font:1rem Georgia,serif}
 main{max-width:960px;margin:0 auto;padding:clamp(1rem,5vw,3rem)}
-a{color:#ead1f8}
-header{padding:2rem 0;border-bottom:1px solid #6e536f}
-h1{margin:.6rem 0 0;font:700 clamp(2.5rem,8vw,5rem) Georgia,serif}
-header p{margin:.5rem 0;color:#d6b9dd}
+a{color:var(--gold)}
+header{margin-top:1rem;padding:clamp(1rem,5vw,2.5rem);border:1px solid var(--line);border-block:3px double #b49558;background:linear-gradient(115deg,#302022,#6b2528 55%,#3b2021);box-shadow:0 12px 28px #0004}
+h1{margin:0;color:var(--gold);font:700 clamp(2.5rem,8vw,5rem) Georgia,serif;text-shadow:0 2px #1c1213}
+header p{margin:.5rem 0 0;color:var(--ink)}
 section{margin-top:1.5rem}
 .controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}
-label{display:grid;gap:.35rem}
-input,select{max-width:100%;border:1px solid #7f6385;border-radius:.4rem;background:#2a2132;color:inherit;padding:.6rem;font:inherit}
+label{display:grid;gap:.35rem;max-width:100%}
+input,select{max-width:100%;border:1px solid var(--line);border-radius:3px;background:#222328;color:inherit;padding:.6rem;font:inherit}
 input::file-selector-button{margin-right:.5rem}
-#status{color:#e3cae7}
-.table-wrap{overflow:auto;border:1px solid #6e536f;border-radius:.5rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#status{color:#dfcdb2}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:3px;background:#1f2024}
 table{width:100%;border-collapse:collapse}
-th,td{padding:.7rem;text-align:left;border-bottom:1px solid #523e57}
-th{background:#3b2946}
-th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-tbody tr:nth-child(even){background:#25202d}
-tbody tr[data-rank="1"]{color:#ffe597;background:#3a3025}
-tbody tr[data-rank="2"]{color:#e2e7f1;background:#30313b}
-tbody tr[data-rank="3"]{color:#ffc49a;background:#3e2b28}
+th,td{padding:.6rem .75rem;text-align:left;border-bottom:1px solid #494039}
+th{background:#4b2729;color:#f9e2b4}
+th:first-child,td:first-child{text-align:center;width:15%}
+th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums;width:25%}
+tbody tr:nth-child(even){background:#282a30}
+tbody tr[data-rank="1"] td:nth-child(-n+2){color:#201708;background:#e7c36d;font-weight:bold}
+tbody tr[data-rank="2"] td:nth-child(-n+2){color:#19212b;background:#cfd3da;font-weight:bold}
+tbody tr[data-rank="3"] td:nth-child(-n+2){color:#27160c;background:#d29b67;font-weight:bold}
 </style>
 </head>
 <body>
@@ -34,20 +37,20 @@ tbody tr[data-rank="3"]{color:#ffc49a;background:#3e2b28}
 <a href="./">OTAN Imperial</a>
 <header>
 <h1>Dark Lords</h1>
-<p>Clasificación por evento</p>
+<p>Event Rankings</p>
 </header>
-<section class="controls" aria-label="Datos del evento">
-<label>Evento
-<select id="event"><option>Samuráis</option><option>Nómadas</option><option>Extranjeros</option><option>Cuervos</option></select>
+<section class="controls" aria-label="Event data">
+<label>Event
+<select id="event"><option>Samurai</option><option>Nomads</option><option>Foreign Lords</option><option>Bloodcrows</option></select>
 </label>
-<label>Archivo CSV
+<label>CSV file
 <input id="file" type="file" accept=".csv,text/csv">
 </label>
 </section>
 <p id="status" role="status"></p>
 <div class="table-wrap">
-<table aria-label="Clasificación Dark Lords">
-<thead><tr><th scope="col">Posición</th><th scope="col">Jugador</th><th scope="col">Puntos</th></tr></thead>
+<table aria-label="Dark Lords rankings">
+<thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead>
 <tbody id="ranking"></tbody>
 </table>
 </div>
@@ -86,7 +89,7 @@ function parseCsv(csv) {
       }
     }
   }
-  if (quoted) throw new Error('El CSV contiene un campo con comillas sin cerrar.');
+  if (quoted) throw new Error('The CSV contains an unclosed quoted field.');
   records.push([...row, field.trim()]);
   return records.filter(record => record.some(Boolean));
 }
@@ -97,7 +100,7 @@ function readRanking(csv) {
   const playerColumn = columns.findIndex(cell => /^(jugador(?:es)?|nombre(?: del jugador)?|player(?: name)?|name|miembro|member|usuario)$/.test(cell));
   const pointsColumn = columns.findIndex(cell => /^(puntos(?: del evento)?|points|puntaje|puntuacion|score|gloria|glory)$/.test(cell));
   if (playerColumn < 0 || pointsColumn < 0) {
-    throw new Error('El CSV debe incluir columnas de jugador y puntos.');
+    throw new Error('The CSV must include player and points columns.');
   }
   const players = new Map();
   for (const [index, row] of records.entries()) {
@@ -106,12 +109,12 @@ function readRanking(csv) {
     const integer = /^(?:\d+|\d{1,3}(?:[.,\s]\d{3})+)$/.test(rawPoints);
     const points = Number(rawPoints.replace(/[.,\s]/g, ''));
     if (!name || !integer || !Number.isSafeInteger(points)) {
-      throw new Error('Revisa el jugador y los puntos en la fila de datos ' + (index + 1) + '.');
+      throw new Error('Check the player and points in data row ' + (index + 1) + '.');
     }
     const key = name.toLowerCase();
     if (!players.has(key) || players.get(key).points < points) players.set(key, {name, points});
   }
-  if (!players.size) throw new Error('El CSV no contiene jugadores.');
+  if (!players.size) throw new Error('The CSV contains no players.');
   return [...players.values()].sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
 }
 
@@ -124,8 +127,8 @@ function render() {
     for (const value of [index + 1, name, points]) row.insertCell().textContent = value;
   });
   status.textContent = players.length
-    ? players.length + (players.length === 1 ? ' jugador · ' : ' jugadores · ') + eventSelect.value
-    : 'Carga un CSV de Dark Lords con los jugadores y sus puntos.';
+    ? players.length + (players.length === 1 ? ' player · ' : ' players · ') + eventSelect.value
+    : 'Upload a Dark Lords CSV with player names and points.';
 }
 
 eventSelect.addEventListener('change', render);
