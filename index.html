@@ -83,7 +83,15 @@
 #kingdom-ranking th .kingdom-medal small{color:#fff;font-size:9px}
 #kingdom-ranking td:last-child{font-weight:bold;color:#203b58}
 .monthly-medals{overflow-x:auto;scrollbar-width:none}.monthly-medals:focus-visible{outline:1px solid #704a16}
+
+#en-paloma .paloma-language{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;padding:8px 0}
+#en-paloma .paloma-language button{cursor:pointer;background:#fff;color:#17314b;border:1px solid #b5c1d0;border-radius:3px;padding:8px 12px;font-weight:bold}
+#en-paloma .paloma-language button[aria-pressed="true"]{background:#213e5d;color:#fff}
 </style></head><body><main class="wrap"><header class="banner">OTAN&nbsp; | &nbsp;<span id="eventTitle">INVASIÓN NÓMADA</span> · CLASIFICACIÓN</header><div class="note">DISEÑO ORIGINAL OTAN IMPERIAL · Clasificaciones automáticas sujetas a verificación</div><nav class="nav"><button class="active" data-tab="ranking">Clasificación</button><button data-tab="history">Historial de eventos</button><button data-tab="stats">Liga de Reino</button><button data-tab="fisura">Fisura OTAN</button><button data-tab="baseFisura">Puntos base Fisura</button><button data-tab="escuadrones">Escuadrones Fisura (NUEVO)</button><button data-tab="honor" type="button">Honor</button><button data-tab="en-paloma" type="button">En Paloma</button></nav><section class="section hidden" id="en-paloma" aria-labelledby="paloma-title">
+  <div class="paloma-language" role="group" aria-label="Idioma de las tablas / Table language">
+    <button type="button" lang="es" data-paloma-language="es" aria-pressed="true">Español</button>
+    <button type="button" lang="en" data-paloma-language="en" aria-pressed="false">English</button>
+  </div>
   <header><h2 class="fisura-title" id="paloma-title">ZEE TAKE I · En Paloma</h2><div class="paloma-percentages"><span class="paloma-protected"><strong>81.54%</strong> En Paloma</span><span class="paloma-unprotected"><strong>18.46%</strong> Sin Paloma</span></div><figure class="paloma-chart" role="img" aria-label="ZEE TAKE I: 81.54% En Paloma y 18.46% Sin Paloma"><div class="paloma-ring" style="--paloma-share:81.53846154%" aria-hidden="true"><div class="paloma-ring-label">En Paloma<strong>81.54%</strong></div></div></figure><p class="fisura-note">65 jugadores · 53 En Paloma · 12 Sin Paloma · Diferencia de 63.08 puntos porcentuales</p></header>
   <table class="fisura-table" aria-labelledby="paloma-title">
     <thead><tr><th scope="col">Posición</th><th scope="col">Jugador</th><th scope="col">Estado</th></tr></thead>
@@ -539,4 +547,47 @@ document.getElementById('escuadronGrupo').addEventListener('change',renderEscuad
 </script><script>
 if (window.location.hash === '#en-paloma') document.querySelector('[data-tab="en-paloma"]').click();
 if (window.location.hash === '#honor') document.querySelector('[data-tab="honor"]').click();
+
+(() => {
+  const panel = document.getElementById('en-paloma');
+  const buttons = panel.querySelectorAll('[data-paloma-language]');
+  const translations = {
+    'En Paloma': 'In Bird',
+    'Sin Paloma': 'Not in Bird',
+    'Posición': 'Position',
+    'Jugador': 'Player',
+    'Estado': 'Status',
+    'jugadores': 'players',
+    'Diferencia de': 'Difference of',
+    'puntos porcentuales': 'percentage points',
+    ' y ': ' and '
+  };
+  const terms = /En Paloma|Sin Paloma|Posición|Jugador|Estado|jugadores|Diferencia de|puntos porcentuales| y /g;
+  const translate = value => value.replace(terms, term => translations[term] ?? ' and ');
+  const cells = panel.querySelectorAll(
+    '.fisura-title, .paloma-percentages span, .paloma-ring-label, .fisura-note, thead th, tbody td:last-child'
+  );
+  const textNodes = [...cells].flatMap(cell => [...cell.childNodes]
+    .filter(node => node.nodeType === Node.TEXT_NODE)
+    .map(node => ({node, spanish: node.textContent})));
+  const charts = [...panel.querySelectorAll('.paloma-chart')].map(chart => ({
+    chart, spanish: chart.getAttribute('aria-label')
+  }));
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const language = button.dataset.palomaLanguage;
+      panel.lang = language;
+      for (const {node, spanish} of textNodes) {
+        node.textContent = language === 'en' ? translate(spanish) : spanish;
+      }
+      for (const {chart, spanish} of charts) {
+        chart.setAttribute('aria-label', language === 'en' ? translate(spanish) : spanish);
+      }
+      for (const option of buttons) {
+        option.setAttribute('aria-pressed', String(option === button));
+      }
+    });
+  }
+})();
 </script></body></html>
