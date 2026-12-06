@@ -3,64 +3,195 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dark Lords | Event Rankings</title>
+<title>Dark Lords | Alliance Rankings</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--ink:#f5e9d5;--gold:#e6c785;--line:#755b3b}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#362323 0%,#16171a 62%);color:var(--ink);font:1rem Georgia,serif}
-main{max-width:960px;margin:0 auto;padding:clamp(1rem,5vw,3rem)}
+:root{color-scheme:dark;--paper:#f6ead2;--gold:#e5be78;--line:#785938;--black:#161312}
+body{margin:0;color:var(--paper);background:radial-gradient(ellipse at top,#3c221a,#151211 64%);font:15px Georgia,serif}
+main{width:min(1120px,100% - 32px);margin:auto;padding:18px 0 36px}
 a{color:var(--gold)}
-header{margin-top:1rem;padding:clamp(1rem,5vw,2.5rem);border:1px solid var(--line);border-block:3px double #b49558;background:linear-gradient(115deg,#302022,#6b2528 55%,#3b2021);box-shadow:0 12px 28px #0004}
-h1{margin:0;color:var(--gold);font:700 clamp(2.5rem,8vw,5rem) Georgia,serif;text-shadow:0 2px #1c1213}
-header p{margin:.5rem 0 0;color:var(--ink)}
-section{margin-top:1.5rem}
-.controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}
-label{display:grid;gap:.35rem;max-width:100%}
-input,select{max-width:100%;border:1px solid var(--line);border-radius:3px;background:#222328;color:inherit;padding:.6rem;font:inherit}
-input::file-selector-button{margin-right:.5rem}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#status{color:#dfcdb2}
-.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:3px;background:#1f2024}
-table{width:100%;border-collapse:collapse}
-th,td{padding:.6rem .75rem;text-align:left;border-bottom:1px solid #494039}
-th{background:#4b2729;color:#f9e2b4}
-th:first-child,td:first-child{text-align:center;width:15%}
-th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums;width:25%}
-tbody tr:nth-child(even){background:#282a30}
-tbody tr[data-rank="1"] td:nth-child(-n+2){color:#201708;background:#e7c36d;font-weight:bold}
-tbody tr[data-rank="2"] td:nth-child(-n+2){color:#19212b;background:#cfd3da;font-weight:bold}
-tbody tr[data-rank="3"] td:nth-child(-n+2){color:#27160c;background:#d29b67;font-weight:bold}
+nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding-bottom:14px}
+button,select,input{font:inherit;color:inherit;background:#28201a;border:1px solid var(--line);border-radius:3px;padding:8px 10px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--gold);color:#241a12;border-color:var(--gold);font-weight:bold}
+:focus-visible{outline:2px solid #f5cf84;outline-offset:3px}
+.hero{position:relative;isolation:isolate;min-height:370px;display:grid;align-content:center;padding:40px clamp(20px,6vw,70px);overflow:hidden;background:linear-gradient(#201921,#522620 64%,#241615);border:3px double #ad824a}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#140d11e8 0%,#180f12b8 38%,transparent 76%)}
+.hero p{margin:0 0 10px;font:bold 12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(48px,9vw,104px);line-height:.95;margin:0;text-shadow:0 3px 14px #000}
+#motion{position:absolute;right:12px;bottom:12px;background:#211815e8}
+.panel{background:#241b17;border:1px solid var(--line);border-top:0;padding:14px}
+.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 0 18px;border:1px solid var(--line)}
+.stat{text-align:center;min-width:0;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat span{display:block;background:#3f2c23;color:#f4d9a7;font-size:11px;font-weight:bold;padding:8px 2px;min-height:31px;text-transform:uppercase}
+.stat strong{display:block;padding:11px 3px;min-height:42px;overflow-wrap:anywhere;background:#30241c;font-size:15px}
+.stat .leader{color:#241408;background:#edc67a}
+.tools{justify-content:flex-start;margin-bottom:9px}.tools label{display:grid;gap:4px;min-width:0}.tools input{max-width:100%}
+.tools label:first-child{flex:1;min-width:175px}
+#status{min-height:1.3em;margin:8px 0 12px;color:#dbc4a7;font:12px system-ui,sans-serif}
+.scroll{overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:660px;table-layout:fixed;color:#080808}
+th{background:#452521;color:#fff0cd;font-size:12px;text-align:center;padding:8px 5px;text-transform:uppercase}
+td{font-size:13px;padding:5px 8px;height:27px;text-align:center}
+th:nth-child(2),td:nth-child(2){text-align:left;overflow-wrap:anywhere}
+td{font-variant-numeric:lining-nums tabular-nums}
+.diamond td{background:#cff2f8}.gold td{background:#ffe7a0}.silver td{background:#e1e8f1}.bronze td{background:#f5cfb6}.iron td{background:#c9975c}
+.top1 td:nth-child(-n+2){background:#ffff00;font-weight:bold}
+.top2 td:nth-child(-n+2){background:#cfd3da;font-weight:bold}
+.top3 td:nth-child(-n+2){background:#ffbf00;font-weight:bold}
+.empty td{padding:18px;background:#f4e6d0}
+@media(max-width:760px){main{width:calc(100% - 16px)}.hero{min-height:285px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:last-child{grid-column:1/-1}.panel{padding:9px}}
 </style>
 </head>
 <body>
 <main>
-<a href="./">OTAN Imperial</a>
-<header>
+<nav aria-label="Page navigation">
+<a href="./" data-copy="back">Back to OTAN Imperial</a>
+<div role="group" id="languages" aria-label="Page language">
+<button type="button" lang="es" data-language="es" aria-pressed="false">Español</button>
+<button type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+</div>
+</nav>
+<header class="hero">
+<canvas id="siege" aria-hidden="true"></canvas>
+<p data-copy="eyebrow">Alliance rankings</p>
 <h1>Dark Lords</h1>
-<p>Event Rankings</p>
+<button id="motion" type="button" data-copy="pause">Pause animation</button>
 </header>
-<section class="controls" aria-label="Event data">
-<label>Event
-<select id="event"><option>Samurai</option><option>Nomads</option><option>Foreign Lords</option><option>Bloodcrows</option></select>
-</label>
-<label>CSV file
-<input id="file" type="file" accept=".csv,text/csv">
-</label>
-</section>
+<section class="panel" aria-label="Dark Lords rankings">
+<div class="stats" id="stats"></div>
+<div class="tools">
+<label><span data-copy="search">Search player</span><input id="search" type="search" autocomplete="off"></label>
+<label><span data-copy="event">Event</span>
+<select id="event">
+<option value="current" data-copy="current">Current ranking</option>
+<option value="samurai" data-copy="samurai">Samurai</option>
+<option value="nomads" data-copy="nomads">Nomads</option>
+<option value="foreign" data-copy="foreign">Foreign Lords</option>
+<option value="bloodcrows" data-copy="bloodcrows">Bloodcrows</option>
+</select></label>
+<label><span data-copy="csv">Import CSV</span><input id="file" type="file" accept=".csv,text/csv"></label>
+</div>
 <p id="status" role="status"></p>
-<div class="table-wrap">
+<div class="scroll" tabindex="0" role="region" aria-label="Ranking table">
 <table aria-label="Dark Lords rankings">
-<thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th></tr></thead>
+<colgroup><col style="width:8%"><col style="width:28%"><col style="width:17%"><col style="width:16%"><col style="width:16%"><col style="width:15%"></colgroup>
+<thead><tr><th scope="col">TOP</th><th scope="col" data-copy="player">Player</th><th scope="col" data-copy="points">Points</th><th scope="col" data-copy="league">League</th><th scope="col" data-copy="share">% of total</th><th scope="col" data-copy="state">Status</th></tr></thead>
 <tbody id="ranking"></tbody>
 </table>
 </div>
+</section>
 </main>
+<script id="published" type="application/json">[["saldaisn", 4463588], ["DubZero", 4015567], ["ana c", 3215446], ["V Jani", 2797066], ["Sárkányfiú", 2620858], ["Bond kapitany", 2400626], ["General Israel", 2342671], ["Félix Gabriel", 1721902], ["Cache", 1471334], ["Ghostty", 1451673], ["Neja", 1242811], ["Petja max", 1011052], ["sakiai", 675752], ["Csabolat1112", 486323], ["yemineni", 463397], ["Tigre", 341939], ["Kennu", 255417], ["Csingiling", 211613], ["chucky53", 173162], ["okolutn", 167867], ["xX-Samuel-Xx", 155072], ["toni48", 115962], ["G.G.", 93716], ["Stefano", 73373], ["pasy", 61407], ["hola hijo", 58845], ["dabunor", 55197], ["calvinasv13", 49592], ["BBQ", 42492], ["VinkeL", 38874], ["Kistündér", 28546], ["atila-a-hun", 24867], ["XMakosHUNX", 18579], ["Darkness", 18306], ["Galba", 8128], ["Niki3", 2081], ["Bruno Rey", 612], ["Castel name", 147]]</script>
 <script>
-const eventSelect = document.querySelector('#event');
-const fileInput = document.querySelector('#file');
-const ranking = document.querySelector('#ranking');
-const status = document.querySelector('#status');
-const rankings = new Map();
+const copy = {
+  en: {
+    title:"Dark Lords | Alliance Rankings", back:"Back to OTAN Imperial", eyebrow:"Alliance rankings",
+    pause:"Pause animation", play:"Play animation", search:"Search player", event:"Event", csv:"Import CSV",
+    current:"Current ranking", samurai:"Samurai", nomads:"Nomads", foreign:"Foreign Lords", bloodcrows:"Bloodcrows",
+    player:"Player", points:"Points", league:"League", share:"% of total", state:"Status",
+    members:"Members", average:"Average", leader:"Rank leader", activeMembers:"Active members",
+    capacity:"Capacity", total:"Dark Lords points", diamond:"Diamond", gold:"Gold", silver:"Silver",
+    bronze:"Bronze", iron:"Iron", active:"Active", zero:"No points", noRows:"No matching players.",
+    noEvent:"No points have been loaded for this event.", published:"Published ranking · Event not specified in the CSV.",
+    imported:"Ranking loaded from CSV.", badCsv:"Use a CSV with player names and whole-number points.",
+    languages:"Page language", nav:"Page navigation", table:"Ranking table", ranking:"Dark Lords rankings"
+  },
+  es: {
+    title:"Dark Lords | Clasificación de la alianza", back:"Volver a OTAN Imperial", eyebrow:"Clasificación de la alianza",
+    pause:"Pausar animación", play:"Reproducir animación", search:"Buscar jugador", event:"Evento", csv:"Importar CSV",
+    current:"Clasificación actual", samurai:"Samuráis", nomads:"Nómadas", foreign:"Extranjeros", bloodcrows:"Cuervos",
+    player:"Jugador", points:"Puntos", league:"Liga", share:"% del total", state:"Estado",
+    members:"Miembros", average:"Promedio", leader:"Líder del top", activeMembers:"Activos",
+    capacity:"Capacidad", total:"Puntos Dark Lords", diamond:"Diamante", gold:"Oro", silver:"Plata",
+    bronze:"Bronce", iron:"Hierro", active:"Activo", zero:"Sin puntos", noRows:"No se encontraron jugadores.",
+    noEvent:"Aún no hay puntos cargados para este evento.", published:"Clasificación publicada · El CSV no indica el evento.",
+    imported:"Clasificación cargada desde el CSV.", badCsv:"Usa un CSV con nombres de jugadores y puntos enteros.",
+    languages:"Idioma de la página", nav:"Navegación de la página", table:"Tabla de clasificación", ranking:"Clasificación de Dark Lords"
+  }
+};
+const byId = id => document.getElementById(id);
+const search = byId("search");
+const eventSelect = byId("event");
+const file = byId("file");
+const published = JSON.parse(byId("published").textContent);
+const imports = new Map();
+const leagueNames = ["diamond", "gold", "silver", "bronze", "iron"];
+const number = value => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+let language = "en";
+let importError = false;
+let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+let requestId = 0;
+
+function render() {
+  const t = copy[language];
+  const event = eventSelect.value;
+  const players = imports.get(event) ?? (event === "current" ? published : []);
+  const total = players.reduce((sum, [, points]) => sum + points, 0);
+  const active = players.filter(([, points]) => points > 0).length;
+  const stats = [
+    ["members", players.length], ["average", active ? number(Math.round(total / active)) : "—"],
+    ["leader", players[0]?.[0] ?? "—"], ["activeMembers", active], ["capacity", 65],
+    ["event", t[event]], ["total", number(total)]
+  ];
+  byId("stats").replaceChildren(...stats.map(([key, value]) => {
+    const card = document.createElement("div");
+    card.className = "stat";
+    const label = document.createElement("span");
+    label.textContent = t[key];
+    const figure = document.createElement("strong");
+    figure.textContent = value;
+    if (key === "leader") figure.className = "leader";
+    card.append(label, figure);
+    return card;
+  }));
+  const query = search.value.trim().toLowerCase();
+  const visible = players.map(([name, points], index) => ({name, points, index}))
+    .filter(({name}) => name.toLowerCase().includes(query));
+  const rows = visible.map(({name, points, index}) => {
+    const row = document.createElement("tr");
+    const tier = leagueNames[Math.min(4, Math.floor(index / 13))];
+    row.className = tier;
+    if (index < 3) row.classList.add("top" + (index + 1));
+    const share = total ? (100 * points / total).toFixed(1) : "0.0";
+    for (const value of [
+      index + 1, name, number(points), t[tier],
+      (language === "es" ? share.replace(".", ",") : share) + "%",
+      points > 0 ? t.active : t.zero
+    ]) row.insertCell().textContent = value;
+    return row;
+  });
+  if (!rows.length) {
+    const row = document.createElement("tr");
+    row.className = "empty";
+    const cell = row.insertCell();
+    cell.colSpan = 6;
+    cell.textContent = players.length ? t.noRows : t.noEvent;
+    rows.push(row);
+  }
+  byId("ranking").replaceChildren(...rows);
+  byId("status").textContent = importError ? t.badCsv
+    : imports.has(event) ? t.imported : event === "current" ? t.published : "";
+}
+
+function setLanguage(next) {
+  language = next;
+  const t = copy[language];
+  document.documentElement.lang = language;
+  document.title = t.title;
+  for (const element of document.querySelectorAll("[data-copy]")) element.textContent = t[element.dataset.copy];
+  for (const button of document.querySelectorAll("[data-language]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.language === language));
+  }
+  for (const [selector, key] of [["nav","nav"],["#languages","languages"],[".panel","ranking"],["table","ranking"],[".scroll","table"]]) {
+    document.querySelector(selector).setAttribute("aria-label", t[key]);
+  }
+  search.placeholder = t.search;
+  byId("motion").textContent = playing ? t.pause : t.play;
+  render();
+}
 
 function parseCsv(csv) {
   const separator = [';', '\t', ','].find(mark => csv.split(/\r?\n/, 1)[0].includes(mark)) || ',';
@@ -118,37 +249,162 @@ function readRanking(csv) {
   return [...players.values()].sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
 }
 
-function render() {
-  const players = rankings.get(eventSelect.value) ?? [];
-  ranking.replaceChildren();
-  players.forEach(({name, points}, index) => {
-    const row = ranking.insertRow();
-    row.dataset.rank = index + 1;
-    for (const value of [index + 1, name, points]) row.insertCell().textContent = value;
-  });
-  status.textContent = players.length
-    ? players.length + (players.length === 1 ? ' player · ' : ' players · ') + eventSelect.value
-    : 'Upload a Dark Lords CSV with player names and points.';
+const canvas = byId("siege");
+const ctx = canvas.getContext("2d");
+const embers = Array.from({length:34}, (_, i) => ({
+  x: (i * 137.508 % 100) / 100,
+  y: (i * 53.103 % 100) / 100,
+  speed: 0.035 + (i % 7) * 0.01,
+  size: 1 + (i % 4) * 0.5
+}));
+const projectiles = [
+  {offset:0, start:.28, end:.76, height:.52},
+  {offset:1.3, start:.08, end:.84, height:.67},
+  {offset:2.6, start:.39, end:.9, height:.49}
+];
+
+function drawSiege(time) {
+  const w = canvas.width;
+  const h = canvas.height;
+  const sky = ctx.createLinearGradient(0,0,0,h);
+  sky.addColorStop(0,"#151822");
+  sky.addColorStop(.57,"#673a35");
+  sky.addColorStop(1,"#e08851");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0,0,w,h);
+  const haze = ctx.createRadialGradient(w*.75,h*.52,0,w*.75,h*.52,h*.36);
+  haze.addColorStop(0,"#ffbb6890");
+  haze.addColorStop(1,"#ff894400");
+  ctx.fillStyle = haze;
+  ctx.fillRect(0,0,w,h);
+
+  ctx.fillStyle = "#493032";
+  ctx.beginPath();
+  ctx.moveTo(0,h*.77);
+  for (let i=0;i<=14;i++) ctx.lineTo(i*w/14,h*(.68 + Math.sin(i*2.5)*.07));
+  ctx.lineTo(w,h);
+  ctx.lineTo(0,h);
+  ctx.fill();
+
+  const gate = w*.78;
+  const wall = Math.min(w*.44,h*.92);
+  const base = h*.88;
+  const stone = ctx.createLinearGradient(0,h*.32,0,base);
+  stone.addColorStop(0,"#543639");
+  stone.addColorStop(1,"#20191c");
+  function battlements(x,y,width,height) {
+    ctx.fillStyle = stone;
+    ctx.fillRect(x,y,width,height);
+    for (let i=0;i<5;i++) ctx.fillRect(x+i*width/5,y-h*.034,width*.12,h*.035);
+    ctx.strokeStyle = "#bf735045";
+    ctx.beginPath();
+    ctx.moveTo(x,y);
+    ctx.lineTo(x+width,y);
+    ctx.stroke();
+  }
+  battlements(gate-wall*.5,h*.62,wall,h*.27);
+  for (const [offset, top, size] of [[-.47,.48,.2],[-.1,.36,.23],[.33,.45,.2]]) {
+    const x = gate + wall*offset;
+    const width = wall*size;
+    battlements(x,h*top,width,base-h*top);
+    ctx.fillStyle = "#ffc26f";
+    ctx.fillRect(x+width*.54,h*(top+.09),Math.max(2,width*.055),h*.045);
+    ctx.strokeStyle = "#281b20";
+    ctx.beginPath();
+    ctx.moveTo(x+width*.45,h*(top-.03));
+    ctx.lineTo(x+width*.45,h*(top-.16));
+    ctx.stroke();
+    ctx.fillStyle = "#a42c30";
+    ctx.beginPath();
+    ctx.moveTo(x+width*.45,h*(top-.16));
+    ctx.quadraticCurveTo(x+width*.75,h*(top-.18),x+width*(1.02+.08*Math.sin(time*4+offset)),h*(top-.135));
+    ctx.lineTo(x+width*.45,h*(top-.105));
+    ctx.fill();
+  }
+  ctx.fillStyle = "#110d10";
+  ctx.fillRect(gate-wall*.07,h*.76,wall*.14,h*.14);
+  ctx.beginPath();
+  ctx.ellipse(gate,h*.76,wall*.07,h*.05,0,Math.PI,2*Math.PI);
+  ctx.fill();
+  ctx.fillStyle = "#181217";
+  ctx.beginPath();
+  ctx.moveTo(0,h*.92);
+  ctx.quadraticCurveTo(w*.42,h*.81,w,h*.91);
+  ctx.lineTo(w,h);
+  ctx.lineTo(0,h);
+  ctx.fill();
+
+  for (const shot of projectiles) {
+    const progress = ((time+shot.offset)%4.3)/2.1;
+    if (progress > 1) continue;
+    for (let trail=12;trail>=0;trail--) {
+      const step = progress-trail*.022;
+      if (step < 0) continue;
+      const x = w*(shot.start+(shot.end-shot.start)*step);
+      const y = h*(.89-shot.height*4*step*(1-step)-.27*step);
+      ctx.fillStyle = trail ? "rgba(255,126,49," + ((13-trail)/24) + ")" : "#fff1ac";
+      ctx.beginPath();
+      ctx.arc(x,y,Math.max(1,h*.011*(1-trail/15)),0,2*Math.PI);
+      ctx.fill();
+    }
+  }
+  for (const ember of embers) {
+    const phase = (ember.y+time*ember.speed)%1;
+    ctx.fillStyle = "rgba(255,171,85," + ((1-phase)*.68) + ")";
+    ctx.fillRect(w*ember.x + w*.025*Math.sin(time+ember.y*9),h*(.96-phase*.58),ember.size*h/320,ember.size*h/320);
+  }
 }
 
-eventSelect.addEventListener('change', render);
-fileInput.addEventListener('change', async () => {
-  const [file] = fileInput.files;
-  if (!file) return;
+let siegeTime = 0;
+let lastFrame;
+function frame(now) {
+  if (lastFrame !== undefined) siegeTime += Math.min(now-lastFrame,60)/1000;
+  lastFrame = now;
+  drawSiege(siegeTime);
+  requestId = requestAnimationFrame(frame);
+}
+function resizeScene() {
+  const {width,height} = canvas.getBoundingClientRect();
+  const scale = Math.min(devicePixelRatio || 1,2);
+  canvas.width = Math.max(1,Math.round(width*scale));
+  canvas.height = Math.max(1,Math.round(height*scale));
+  drawSiege(siegeTime);
+}
+new ResizeObserver(resizeScene).observe(canvas);
+resizeScene();
+if (playing) requestId = requestAnimationFrame(frame);
+byId("motion").addEventListener("click", () => {
+  playing = !playing;
+  lastFrame = undefined;
+  if (playing) requestId = requestAnimationFrame(frame);
+  else cancelAnimationFrame(requestId);
+  byId("motion").textContent = playing ? copy[language].pause : copy[language].play;
+});
+for (const button of document.querySelectorAll("[data-language]")) {
+  button.addEventListener("click", () => setLanguage(button.dataset.language));
+}
+search.addEventListener("input", render);
+eventSelect.addEventListener("change", () => {
+  importError = false;
+  render();
+});
+file.addEventListener("change", async () => {
+  const [selected] = file.files;
+  if (!selected) return;
   const event = eventSelect.value;
-  fileInput.disabled = true;
+  file.disabled = true;
   try {
-    rankings.set(event, readRanking(await file.text()));
-    render();
-  } catch (error) {
-    status.textContent = error.message;
+    imports.set(event, readRanking(await selected.text()).map(({name,points}) => [name,points]));
+    importError = false;
+  } catch {
+    importError = true;
   } finally {
-    fileInput.value = '';
-    fileInput.disabled = false;
+    file.value = "";
+    file.disabled = false;
+    render();
   }
 });
-
-render();
+setLanguage(language);
 </script>
 </body>
 </html>
