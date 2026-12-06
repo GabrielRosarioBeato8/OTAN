@@ -55,7 +55,7 @@ footer{padding:12px;font:13px Arial,sans-serif}
 </head>
 <body>
 <main>
-<header class="page-banner"><h1>Dark Lords <span class="banner-divider">|</span> <span id="banner-event">Current ranking</span> <span aria-hidden="true">·</span> <span data-copy="classification">Rankings</span></h1></header>
+<header class="page-banner"><h1>Dark Lords <span class="banner-divider">|</span> <span id="banner-event">Nomads</span> <span aria-hidden="true">·</span> <span data-copy="classification">Rankings</span></h1></header>
 <div class="page-note" data-copy="pageNote">OTAN Imperial layout · Alliance rankings</div>
 <nav class="page-nav" aria-label="Page navigation">
 <div class="views">
@@ -75,9 +75,8 @@ footer{padding:12px;font:13px Arial,sans-serif}
 <div class="tools">
 <input id="search" type="search" autocomplete="off" aria-label="Search player">
 <select id="event" aria-label="Event">
-<option value="current" data-copy="current">Current ranking</option>
 <option value="samurai" data-copy="samurai">Samurai</option>
-<option value="nomads" data-copy="nomads">Nomads</option>
+<option value="nomads" data-copy="nomads" selected>Nomads</option>
 <option value="foreign" data-copy="foreign">Foreign Lords</option>
 <option value="bloodcrows" data-copy="bloodcrows">Bloodcrows</option>
 </select>
@@ -109,12 +108,12 @@ const copy = {
     pending:"No Dark Lords records have been published here yet.",
     title:"Dark Lords | Alliance Rankings", back:"Back to OTAN Imperial", eyebrow:"Alliance rankings",
     pause:"Pause animation", play:"Play animation", search:"Search player", event:"Event", csv:"Import CSV",
-    current:"Current ranking", samurai:"Samurai", nomads:"Nomads", foreign:"Foreign Lords", bloodcrows:"Bloodcrows",
+    samurai:"Samurai", nomads:"Nomads", foreign:"Foreign Lords", bloodcrows:"Bloodcrows",
     player:"Player", points:"Points", league:"League", share:"% of total", state:"Status",
     members:"Members", average:"Average", leader:"Rank leader", activeMembers:"Active members",
     capacity:"Capacity", total:"Dark Lords points", diamond:"Diamond", gold:"Gold", silver:"Silver",
     bronze:"Bronze", iron:"Iron", active:"Active", zero:"No points", noRows:"No matching players.",
-    noEvent:"No points have been loaded for this event.", published:"Published ranking · Event not specified in the CSV.",
+    noEvent:"No points have been loaded for this event.", published:"Published Nomads ranking.",
     imported:"Ranking loaded from CSV.", badCsv:"Use a CSV with player names and whole-number points.",
     languages:"Page language", nav:"Page navigation", table:"Ranking table", ranking:"Dark Lords rankings"
   },
@@ -124,12 +123,12 @@ const copy = {
     pending:"Aún no hay registros publicados de Dark Lords en este apartado.",
     title:"Dark Lords | Clasificación de la alianza", back:"Volver a OTAN Imperial", eyebrow:"Clasificación de la alianza",
     pause:"Pausar animación", play:"Reproducir animación", search:"Buscar jugador", event:"Evento", csv:"Importar CSV",
-    current:"Clasificación actual", samurai:"Samuráis", nomads:"Nómadas", foreign:"Extranjeros", bloodcrows:"Cuervos",
+    samurai:"Samuráis", nomads:"Nómadas", foreign:"Extranjeros", bloodcrows:"Cuervos",
     player:"Jugador", points:"Puntos", league:"Liga", share:"% del total", state:"Estado",
     members:"Miembros", average:"Promedio", leader:"Líder del top", activeMembers:"Activos",
     capacity:"Capacidad", total:"Puntos Dark Lords", diamond:"Diamante", gold:"Oro", silver:"Plata",
     bronze:"Bronce", iron:"Hierro", active:"Activo", zero:"Sin puntos", noRows:"No se encontraron jugadores.",
-    noEvent:"Aún no hay puntos cargados para este evento.", published:"Clasificación publicada · El CSV no indica el evento.",
+    noEvent:"Aún no hay puntos cargados para este evento.", published:"Clasificación publicada de Nómadas.",
     imported:"Clasificación cargada desde el CSV.", badCsv:"Usa un CSV con nombres de jugadores y puntos enteros.",
     languages:"Idioma de la página", nav:"Navegación de la página", table:"Tabla de clasificación", ranking:"Clasificación de Dark Lords"
   }
@@ -153,7 +152,7 @@ function render() {
   const t = copy[language];
   const event = eventSelect.value;
   byId("banner-event").textContent = t[event];
-  const players = imports.get(event) ?? (event === "current" ? published : []);
+  const players = imports.get(event) ?? (event === "nomads" ? published : []);
   const total = players.reduce((sum, [, points]) => sum + points, 0);
   const active = players.filter(([, points]) => points > 0).length;
   const stats = [
@@ -198,7 +197,7 @@ function render() {
   }
   byId("ranking").replaceChildren(...rows);
   byId("status").textContent = importError ? t.badCsv
-    : imports.has(event) ? t.imported : event === "current" ? t.published : "";
+    : imports.has(event) ? t.imported : event === "nomads" ? t.published : "";
 }
 
 function setView(view) {
