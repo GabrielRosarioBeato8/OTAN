@@ -38,6 +38,7 @@ td{font-size:13px;padding:5px 8px;height:27px;text-align:center}
 th:nth-child(2),td:nth-child(2){text-align:left;overflow-wrap:anywhere}
 td{font-variant-numeric:lining-nums tabular-nums}
 .diamond td{background:#cff2f8}.gold td{background:#ffe7a0}.silver td{background:#e1e8f1}.bronze td{background:#f5cfb6}.iron td{background:#c9975c}
+.legend td:nth-child(n+3){background:#DECDF2}
 .top1 td:nth-child(-n+2){background:#ffff00;font-weight:bold}
 .top2 td:nth-child(-n+2){background:#cfd3da;font-weight:bold}
 .top3 td:nth-child(-n+2){background:#ffbf00;font-weight:bold}
@@ -111,7 +112,7 @@ const copy = {
     samurai:"Samurai", nomads:"Nomads", foreign:"Foreign Lords", bloodcrows:"Bloodcrows",
     player:"Player", points:"Points", league:"League", share:"% of total", state:"Status",
     members:"Members", average:"Average", leader:"Rank leader", activeMembers:"Active members",
-    capacity:"Capacity", total:"Dark Lords points", diamond:"Diamond", gold:"Gold", silver:"Silver",
+    capacity:"Capacity", total:"Dark Lords points", legend:"Legend", diamond:"Diamond", gold:"Gold", silver:"Silver",
     bronze:"Bronze", iron:"Iron", active:"Active", zero:"No points", noRows:"No matching players.",
     noEvent:"No points have been loaded for this event.", published:"Published Nomads ranking.",
     imported:"Ranking loaded from CSV.", badCsv:"Use a CSV with player names and whole-number points.",
@@ -126,7 +127,7 @@ const copy = {
     samurai:"Samuráis", nomads:"Nómadas", foreign:"Extranjeros", bloodcrows:"Cuervos",
     player:"Jugador", points:"Puntos", league:"Liga", share:"% del total", state:"Estado",
     members:"Miembros", average:"Promedio", leader:"Líder del top", activeMembers:"Activos",
-    capacity:"Capacidad", total:"Puntos Dark Lords", diamond:"Diamante", gold:"Oro", silver:"Plata",
+    capacity:"Capacidad", total:"Puntos Dark Lords", legend:"Leyenda", diamond:"Diamante", gold:"Oro", silver:"Plata",
     bronze:"Bronce", iron:"Hierro", active:"Activo", zero:"Sin puntos", noRows:"No se encontraron jugadores.",
     noEvent:"Aún no hay puntos cargados para este evento.", published:"Clasificación publicada de Nómadas.",
     imported:"Clasificación cargada desde el CSV.", badCsv:"Usa un CSV con nombres de jugadores y puntos enteros.",
@@ -176,7 +177,7 @@ function render() {
     .filter(({name}) => name.toLowerCase().includes(query));
   const rows = visible.map(({name, points, index}) => {
     const row = document.createElement("tr");
-    const tier = leagueNames[Math.min(4, Math.floor(index / 13))];
+    const tier = index < 3 ? "legend" : leagueNames[Math.min(4, Math.floor(index / 13))];
     row.className = tier;
     if (index < 3) row.classList.add("top" + (index + 1));
     const share = total ? (100 * points / total).toFixed(1) : "0.0";
