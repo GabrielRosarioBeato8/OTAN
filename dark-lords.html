@@ -6,34 +6,34 @@
 <title>Dark Lords | Alliance Rankings</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--paper:#f6ead2;--gold:#e5be78;--line:#785938;--black:#161312}
-body{margin:0;color:var(--paper);background:radial-gradient(ellipse at top,#3c221a,#151211 64%);font:15px Georgia,serif}
-main{width:min(1120px,100% - 32px);margin:auto;padding:18px 0 36px}
-a{color:var(--gold)}
-nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-nav{padding-bottom:14px}
-button,select,input{font:inherit;color:inherit;background:#28201a;border:1px solid var(--line);border-radius:3px;padding:8px 10px}
-button{cursor:pointer}button[aria-pressed=true]{background:var(--gold);color:#241a12;border-color:var(--gold);font-weight:bold}
-:focus-visible{outline:2px solid #f5cf84;outline-offset:3px}
-.hero{position:relative;isolation:isolate;min-height:370px;display:grid;align-content:center;padding:40px clamp(20px,6vw,70px);overflow:hidden;background:linear-gradient(#201921,#522620 64%,#241615);border:3px double #ad824a}
-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#140d11e8 0%,#180f12b8 38%,transparent 76%)}
-.hero p{margin:0 0 10px;font:bold 12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(48px,9vw,104px);line-height:.95;margin:0;text-shadow:0 3px 14px #000}
-#motion{position:absolute;right:12px;bottom:12px;background:#211815e8}
-.panel{background:#241b17;border:1px solid var(--line);border-top:0;padding:14px}
-.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 0 18px;border:1px solid var(--line)}
-.stat{text-align:center;min-width:0;border-right:1px solid var(--line)}
+:root{color-scheme:light;--gold:#e3b821;--red:#8d251e;--blue:#1e3b55;--sky:#e7f1f8;--green:#3b602a;--line:#b5c1d0}
+body{margin:0;color:#101315;background:#e9eef4;font:15px Georgia,'Times New Roman',serif}
+main{max-width:1120px;margin:22px auto;background:white;box-shadow:0 6px 25px #17293926}
+[hidden]{display:none!important}
+a{color:var(--blue)}
+.page-banner{display:flex;align-items:center;min-height:58px;padding:14px;background:var(--gold);color:#241a10;border-bottom:1px solid #c99d22}
+h1{margin:0;font-size:clamp(16px,2.2vw,23px);text-transform:uppercase;line-height:1.2}
+.banner-divider{padding:0 .2em}
+.page-note{background:var(--sky);color:#123e67;padding:8px 13px;font-weight:bold;font-size:13px}
+.page-nav,.views,#languages{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.page-nav{justify-content:space-between;background:#f5f6f9;padding:12px}
+button,select,input{font:14px Arial,sans-serif;color:#17314b;background:white;border:1px solid var(--line);border-radius:3px;padding:9px}
+button{cursor:pointer;font-weight:bold;font-size:13px;padding:9px 13px}
+button[aria-pressed=true]{background:var(--blue);color:white}
+#languages button[aria-pressed=true]{background:var(--red)}
+:focus-visible{outline:2px solid #76540c;outline-offset:2px}
+.panel{padding:10px 12px 16px}
+.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0 0 22px}
+.stat{text-align:center;min-width:0;border-right:1px solid #d9e1e9}
 .stat:last-child{border:0}
-.stat span{display:block;background:#3f2c23;color:#f4d9a7;font-size:11px;font-weight:bold;padding:8px 2px;min-height:31px;text-transform:uppercase}
-.stat strong{display:block;padding:11px 3px;min-height:42px;overflow-wrap:anywhere;background:#30241c;font-size:15px}
-.stat .leader{color:#241408;background:#edc67a}
-.tools{justify-content:flex-start;margin-bottom:9px}.tools label{display:grid;gap:4px;min-width:0}.tools input{max-width:100%}
-.tools label:first-child{flex:1;min-width:175px}
-#status{min-height:1.3em;margin:8px 0 12px;color:#dbc4a7;font:12px system-ui,sans-serif}
+.stat span{display:block;background:var(--blue);color:white;font-size:11px;font-weight:bold;padding:8px 2px;min-height:31px;text-transform:uppercase}
+.stat strong{display:block;padding:11px 3px;min-height:42px;overflow-wrap:anywhere;background:#e8f1f9;font-size:15px}
+.stat .leader{background:#ffff00}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:9px}.tools input{flex:1;min-width:170px}.tools select{max-width:100%}
+#status{min-height:1.3em;margin:8px 0 12px;color:#526176;font:12px Arial,sans-serif}
 .scroll{overflow:auto}
 table{border-collapse:collapse;width:100%;min-width:660px;table-layout:fixed;color:#080808}
-th{background:#452521;color:#fff0cd;font-size:12px;text-align:center;padding:8px 5px;text-transform:uppercase}
+th{background:#182e47;color:white;font-size:12px;text-align:center;padding:8px 5px;text-transform:uppercase}
 td{font-size:13px;padding:5px 8px;height:27px;text-align:center}
 th:nth-child(2),td:nth-child(2){text-align:left;overflow-wrap:anywhere}
 td{font-variant-numeric:lining-nums tabular-nums}
@@ -41,38 +41,46 @@ td{font-variant-numeric:lining-nums tabular-nums}
 .top1 td:nth-child(-n+2){background:#ffff00;font-weight:bold}
 .top2 td:nth-child(-n+2){background:#cfd3da;font-weight:bold}
 .top3 td:nth-child(-n+2){background:#ffbf00;font-weight:bold}
-.empty td{padding:18px;background:#f4e6d0}
-@media(max-width:760px){main{width:calc(100% - 16px)}.hero{min-height:285px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats .stat:last-child{grid-column:1/-1}.panel{padding:9px}}
+.empty td{padding:18px;background:#e8f1f9}
+.csv-upload{margin-top:14px;font:13px Arial,sans-serif;color:var(--blue)}
+.csv-upload summary{cursor:pointer;width:fit-content}
+.csv-upload input{margin-top:8px;max-width:100%}
+.section-panel{min-height:160px;color:var(--blue)}
+.hero{position:relative;height:clamp(160px,23vw,260px);margin:0 12px;overflow:hidden;background:#7ab7d3;border:3px double #ba892f}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#motion{position:absolute;right:12px;bottom:12px;background:var(--green);color:#fff;border-color:#f1cf7a}
+footer{padding:12px;font:13px Arial,sans-serif}
+@media(max-width:760px){main{margin:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}.stats .stat:last-child{grid-column:1/-1}td{font-size:12px}}
 </style>
 </head>
 <body>
 <main>
-<nav aria-label="Page navigation">
-<a href="./" data-copy="back">Back to OTAN Imperial</a>
+<header class="page-banner"><h1>Dark Lords <span class="banner-divider">|</span> <span id="banner-event">Current ranking</span> <span aria-hidden="true">·</span> <span data-copy="classification">Rankings</span></h1></header>
+<div class="page-note" data-copy="pageNote">OTAN Imperial layout · Alliance rankings</div>
+<nav class="page-nav" aria-label="Page navigation">
+<div class="views">
+<button type="button" data-view="ranking" data-copy="classification" aria-pressed="true" aria-controls="ranking-panel">Rankings</button>
+<button type="button" data-view="history" data-copy="history" aria-pressed="false" aria-controls="section-panel">Event history</button>
+<button type="button" data-view="fissure" data-copy="fissure" aria-pressed="false" aria-controls="section-panel">Fissure</button>
+<button type="button" data-view="base" data-copy="base" aria-pressed="false" aria-controls="section-panel">Fissure base points</button>
+<button type="button" data-view="squads" data-copy="squads" aria-pressed="false" aria-controls="section-panel">Fissure squads</button>
+</div>
 <div role="group" id="languages" aria-label="Page language">
 <button type="button" lang="es" data-language="es" aria-pressed="false">Español</button>
 <button type="button" lang="en" data-language="en" aria-pressed="true">English</button>
 </div>
 </nav>
-<header class="hero">
-<canvas id="siege" aria-hidden="true"></canvas>
-<p data-copy="eyebrow">Alliance rankings</p>
-<h1>Dark Lords</h1>
-<button id="motion" type="button" data-copy="pause">Pause animation</button>
-</header>
-<section class="panel" aria-label="Dark Lords rankings">
+<section class="panel" id="ranking-panel" aria-label="Dark Lords rankings">
 <div class="stats" id="stats"></div>
 <div class="tools">
-<label><span data-copy="search">Search player</span><input id="search" type="search" autocomplete="off"></label>
-<label><span data-copy="event">Event</span>
-<select id="event">
+<input id="search" type="search" autocomplete="off" aria-label="Search player">
+<select id="event" aria-label="Event">
 <option value="current" data-copy="current">Current ranking</option>
 <option value="samurai" data-copy="samurai">Samurai</option>
 <option value="nomads" data-copy="nomads">Nomads</option>
 <option value="foreign" data-copy="foreign">Foreign Lords</option>
 <option value="bloodcrows" data-copy="bloodcrows">Bloodcrows</option>
-</select></label>
-<label><span data-copy="csv">Import CSV</span><input id="file" type="file" accept=".csv,text/csv"></label>
+</select>
 </div>
 <p id="status" role="status"></p>
 <div class="scroll" tabindex="0" role="region" aria-label="Ranking table">
@@ -82,12 +90,23 @@ td{font-variant-numeric:lining-nums tabular-nums}
 <tbody id="ranking"></tbody>
 </table>
 </div>
+<details class="csv-upload"><summary data-copy="csv">Import CSV</summary><input id="file" type="file" accept=".csv,text/csv" aria-label="Import CSV"></details>
 </section>
+<section class="panel section-panel" id="section-panel" aria-labelledby="section-title" hidden><h2 id="section-title"></h2><p data-copy="pending">No Dark Lords records have been published here yet.</p></section>
+<section class="hero" aria-label="Dark Lords">
+<canvas id="siege" aria-hidden="true"></canvas>
+<button id="motion" type="button" data-copy="pause">Pause animation</button>
+</section>
+
+<footer><a href="./" data-copy="back">Back to OTAN Imperial</a></footer>
 </main>
 <script id="published" type="application/json">[["saldaisn", 4463588], ["DubZero", 4015567], ["ana c", 3215446], ["V Jani", 2797066], ["Sárkányfiú", 2620858], ["Bond kapitany", 2400626], ["General Israel", 2342671], ["Félix Gabriel", 1721902], ["Cache", 1471334], ["Ghostty", 1451673], ["Neja", 1242811], ["Petja max", 1011052], ["sakiai", 675752], ["Csabolat1112", 486323], ["yemineni", 463397], ["Tigre", 341939], ["Kennu", 255417], ["Csingiling", 211613], ["chucky53", 173162], ["okolutn", 167867], ["xX-Samuel-Xx", 155072], ["toni48", 115962], ["G.G.", 93716], ["Stefano", 73373], ["pasy", 61407], ["hola hijo", 58845], ["dabunor", 55197], ["calvinasv13", 49592], ["BBQ", 42492], ["VinkeL", 38874], ["Kistündér", 28546], ["atila-a-hun", 24867], ["XMakosHUNX", 18579], ["Darkness", 18306], ["Galba", 8128], ["Niki3", 2081], ["Bruno Rey", 612], ["Castel name", 147]]</script>
 <script>
 const copy = {
   en: {
+    classification:"Rankings", pageNote:"OTAN Imperial layout · Alliance rankings",
+    history:"Event history", fissure:"Fissure", base:"Fissure base points", squads:"Fissure squads",
+    pending:"No Dark Lords records have been published here yet.",
     title:"Dark Lords | Alliance Rankings", back:"Back to OTAN Imperial", eyebrow:"Alliance rankings",
     pause:"Pause animation", play:"Play animation", search:"Search player", event:"Event", csv:"Import CSV",
     current:"Current ranking", samurai:"Samurai", nomads:"Nomads", foreign:"Foreign Lords", bloodcrows:"Bloodcrows",
@@ -100,6 +119,9 @@ const copy = {
     languages:"Page language", nav:"Page navigation", table:"Ranking table", ranking:"Dark Lords rankings"
   },
   es: {
+    classification:"Clasificación", pageNote:"Diseño OTAN Imperial · Clasificación de la alianza",
+    history:"Historial de eventos", fissure:"Fisura", base:"Puntos base Fisura", squads:"Escuadrones Fisura",
+    pending:"Aún no hay registros publicados de Dark Lords en este apartado.",
     title:"Dark Lords | Clasificación de la alianza", back:"Volver a OTAN Imperial", eyebrow:"Clasificación de la alianza",
     pause:"Pausar animación", play:"Reproducir animación", search:"Buscar jugador", event:"Evento", csv:"Importar CSV",
     current:"Clasificación actual", samurai:"Samuráis", nomads:"Nómadas", foreign:"Extranjeros", bloodcrows:"Cuervos",
@@ -122,12 +144,15 @@ const leagueNames = ["diamond", "gold", "silver", "bronze", "iron"];
 const number = value => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 let language = "en";
 let importError = false;
+let currentView = "ranking";
+const viewButtons = document.querySelectorAll("[data-view]");
 let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 let requestId = 0;
 
 function render() {
   const t = copy[language];
   const event = eventSelect.value;
+  byId("banner-event").textContent = t[event];
   const players = imports.get(event) ?? (event === "current" ? published : []);
   const total = players.reduce((sum, [, points]) => sum + points, 0);
   const active = players.filter(([, points]) => points > 0).length;
@@ -176,6 +201,19 @@ function render() {
     : imports.has(event) ? t.imported : event === "current" ? t.published : "";
 }
 
+function setView(view) {
+  currentView = view;
+  byId("ranking-panel").hidden = view !== "ranking";
+  byId("section-panel").hidden = view === "ranking";
+  if (view !== "ranking") byId("section-title").textContent = copy[language][view];
+  for (const button of viewButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.view === view));
+  }
+}
+for (const button of viewButtons) {
+  button.addEventListener("click", () => setView(button.dataset.view));
+}
+
 function setLanguage(next) {
   language = next;
   const t = copy[language];
@@ -189,6 +227,10 @@ function setLanguage(next) {
     document.querySelector(selector).setAttribute("aria-label", t[key]);
   }
   search.placeholder = t.search;
+  search.setAttribute("aria-label", t.search);
+  eventSelect.setAttribute("aria-label", t.event);
+  file.setAttribute("aria-label", t.csv);
+  setView(currentView);
   byId("motion").textContent = playing ? t.pause : t.play;
   render();
 }
@@ -267,18 +309,18 @@ function drawSiege(time) {
   const w = canvas.width;
   const h = canvas.height;
   const sky = ctx.createLinearGradient(0,0,0,h);
-  sky.addColorStop(0,"#151822");
-  sky.addColorStop(.57,"#673a35");
-  sky.addColorStop(1,"#e08851");
+  sky.addColorStop(0,"#3f91c7");
+  sky.addColorStop(.57,"#acddec");
+  sky.addColorStop(1,"#ffce72");
   ctx.fillStyle = sky;
   ctx.fillRect(0,0,w,h);
   const haze = ctx.createRadialGradient(w*.75,h*.52,0,w*.75,h*.52,h*.36);
-  haze.addColorStop(0,"#ffbb6890");
+  haze.addColorStop(0,"#ffdc7fa0");
   haze.addColorStop(1,"#ff894400");
   ctx.fillStyle = haze;
   ctx.fillRect(0,0,w,h);
 
-  ctx.fillStyle = "#493032";
+  ctx.fillStyle = "#639446";
   ctx.beginPath();
   ctx.moveTo(0,h*.77);
   for (let i=0;i<=14;i++) ctx.lineTo(i*w/14,h*(.68 + Math.sin(i*2.5)*.07));
@@ -290,13 +332,13 @@ function drawSiege(time) {
   const wall = Math.min(w*.44,h*.92);
   const base = h*.88;
   const stone = ctx.createLinearGradient(0,h*.32,0,base);
-  stone.addColorStop(0,"#543639");
-  stone.addColorStop(1,"#20191c");
+  stone.addColorStop(0,"#d2b093");
+  stone.addColorStop(1,"#5b4540");
   function battlements(x,y,width,height) {
     ctx.fillStyle = stone;
     ctx.fillRect(x,y,width,height);
     for (let i=0;i<5;i++) ctx.fillRect(x+i*width/5,y-h*.034,width*.12,h*.035);
-    ctx.strokeStyle = "#bf735045";
+    ctx.strokeStyle = "#fff0bc80";
     ctx.beginPath();
     ctx.moveTo(x,y);
     ctx.lineTo(x+width,y);
@@ -314,7 +356,7 @@ function drawSiege(time) {
     ctx.moveTo(x+width*.45,h*(top-.03));
     ctx.lineTo(x+width*.45,h*(top-.16));
     ctx.stroke();
-    ctx.fillStyle = "#a42c30";
+    ctx.fillStyle = "#a52a22";
     ctx.beginPath();
     ctx.moveTo(x+width*.45,h*(top-.16));
     ctx.quadraticCurveTo(x+width*.75,h*(top-.18),x+width*(1.02+.08*Math.sin(time*4+offset)),h*(top-.135));
@@ -326,7 +368,7 @@ function drawSiege(time) {
   ctx.beginPath();
   ctx.ellipse(gate,h*.76,wall*.07,h*.05,0,Math.PI,2*Math.PI);
   ctx.fill();
-  ctx.fillStyle = "#181217";
+  ctx.fillStyle = "#365725";
   ctx.beginPath();
   ctx.moveTo(0,h*.92);
   ctx.quadraticCurveTo(w*.42,h*.81,w,h*.91);
