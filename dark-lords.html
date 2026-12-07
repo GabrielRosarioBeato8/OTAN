@@ -218,7 +218,7 @@ function render() {
   const total = players.reduce((sum, [, points]) => sum + points, 0);
   const active = players.filter(([, points]) => points > 0).length;
   const stats = [
-    ["members", players.length], ["average", active ? number(Math.round(total / active)) : "—"],
+    ["members", players.length], ["average", players.length ? number(Math.round(total / players.length)) : "—"],
     ["leader", players[0]?.[0] ?? "—"], ["activeMembers", active], ["capacity", 65],
     ["event", t[event]], ["total", number(total)]
   ];
