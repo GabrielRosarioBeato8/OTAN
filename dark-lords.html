@@ -76,6 +76,8 @@ footer{padding:12px;font:13px Arial,sans-serif}
 #kingdom-ranking .kingdom-medal small{color:#203b58;font:700 11px/1.1 Arial,sans-serif}
 #kingdom-ranking th .kingdom-medal small{color:#fff;font-size:9px}
 #kingdom-ranking td:last-child{font-weight:bold;color:#203b58}
+#nomads-history .history-image{display:block;width:100%;min-width:660px;height:auto}
+#nomads-history .history-image + table{position:absolute;width:1px;min-width:0;height:1px;overflow:hidden;clip-path:inset(50%)}
 .history-event>summary,.history-day>summary{cursor:pointer;font-weight:bold;padding:10px 8px;background:#e8f1f9}
 .history-day{margin:8px 0 8px 12px}.history-day .scroll{margin-top:6px}
 </style>
@@ -519,6 +521,47 @@ for (const button of viewButtons) {
   button.addEventListener("click", () => setView(button.dataset.view));
 }
 
+function renderHistoryImages() {
+  for (const day of byId("nomads-history").querySelectorAll(".history-day")) {
+    const table = day.querySelector("table");
+    const canvas = document.createElement("canvas");
+    const width = 860;
+    const rowHeight = 27;
+    const columnWidths = [55, 244, 164, 140, 109, 148];
+    canvas.width = width * 2;
+    canvas.height = (table.rows.length + 1) * rowHeight * 2;
+    const context = canvas.getContext("2d");
+    if (!context) continue;
+    context.scale(2, 2);
+    context.textBaseline = "middle";
+    context.fillStyle = "#182e47";
+    context.fillRect(0, 0, width, rowHeight);
+    context.fillStyle = "#fff";
+    context.font = "bold 14px Arial";
+    context.fillText("Dark Lords · " + copy[language].nomads + " · " + day.querySelector("summary").textContent, 10, rowHeight / 2);
+    for (const [rowIndex, row] of Array.from(table.rows).entries()) {
+      let left = 0;
+      const top = (rowIndex + 1) * rowHeight;
+      for (const [index, cell] of Array.from(row.cells).entries()) {
+        const style = getComputedStyle(cell);
+        const columnWidth = columnWidths[index];
+        context.fillStyle = style.backgroundColor;
+        context.fillRect(left, top, columnWidth, rowHeight);
+        context.fillStyle = style.color;
+        context.font = style.fontWeight + " 13px Arial";
+        context.textAlign = index === 1 ? "left" : "center";
+        context.fillText(cell.textContent, left + (index === 1 ? 8 : columnWidth / 2), top + rowHeight / 2, columnWidth - 12);
+        left += columnWidth;
+      }
+    }
+    const image = day.querySelector(".history-image") ?? document.createElement("img");
+    image.className = "history-image";
+    image.alt = "";
+    image.src = canvas.toDataURL("image/png");
+    table.before(image);
+  }
+}
+
 function setLanguage(next) {
   language = next;
   const t = copy[language];
@@ -535,6 +578,7 @@ function setLanguage(next) {
   search.setAttribute("aria-label", t.search);
   eventSelect.setAttribute("aria-label", t.event);
   file.setAttribute("aria-label", t.csv);
+  renderHistoryImages();
   setView(currentView);
   byId("motion").textContent = playing ? t.pause : t.play;
   render();
