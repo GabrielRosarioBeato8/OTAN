@@ -41,10 +41,6 @@ td{font-variant-numeric:lining-nums tabular-nums}
 .top1 td:nth-child(-n+2){background:#ffff00;font-weight:bold}
 .top2 td:nth-child(-n+2){background:#cfd3da;font-weight:bold}
 .top3 td:nth-child(-n+2){background:#ffbf00;font-weight:bold}
-.last-event-badge{display:inline-block;margin:2px 0;padding:2px 5px;border:1px solid #76540c;border-radius:3px;color:#182e47;font:bold 10px Arial,sans-serif}
-.last-event-badge.top-1{background:#ffff00}
-.last-event-badge.top-2{background:#cfd3da}
-.last-event-badge.top-3{background:#ffbf00}
 .empty td{padding:18px;background:#e8f1f9}
 .csv-upload{margin-top:14px;font:13px Arial,sans-serif;color:var(--blue)}
 .csv-upload summary{cursor:pointer;width:fit-content}
@@ -510,26 +506,22 @@ function render() {
     return card;
   }));
   const query = search.value.trim().toLowerCase();
-  const visible = players.map(([name, points], index) => ({name, points, index}))
-    .filter(({name}) => name.toLowerCase().includes(query));
-  const rows = visible.map(({name, points, index}) => {
+  const visible = players.map(([name, points], index) => {
+    const lastRank = event === "bloodcrows" ? nomadsPodium.get(name) : undefined;
+    const displayName = lastRank ? name + " TOP " + lastRank + " LAST EVENT" : name;
+    return {displayName, points, index};
+  }).filter(({displayName}) => displayName.toLowerCase().includes(query));
+  const rows = visible.map(({displayName, points, index}) => {
     const row = document.createElement("tr");
     const tier = leagueNames[Math.min(4, Math.floor(index / 13))];
     row.className = tier;
     if (index < 3) row.classList.add("top" + (index + 1));
     const share = total ? (100 * points / total).toFixed(1) : "0.0";
     for (const value of [
-      index + 1, name, number(points), t[tier],
+      index + 1, displayName, number(points), t[tier],
       (language === "es" ? share.replace(".", ",") : share) + "%",
       points > 0 ? t.active : t.zero
     ]) row.insertCell().textContent = value;
-    const lastRank = event === "bloodcrows" ? nomadsPodium.get(name) : undefined;
-    if (lastRank) {
-      const badge = document.createElement("span");
-      badge.className = "last-event-badge top-" + lastRank;
-      badge.textContent = "TOP " + lastRank + " LAST EVENT";
-      row.cells[1].append(" ", badge);
-    }
     return row;
   });
   if (!rows.length) {
