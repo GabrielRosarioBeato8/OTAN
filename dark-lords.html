@@ -429,7 +429,7 @@ footer{padding:12px;font:13px Arial,sans-serif}
 const copy = {
   en: {
     classification:"Rankings", pageNote:"OTAN Imperial layout · Alliance rankings",
-    nomadsFinal:"Definitive Final Score", kingdom:"Kingdom League", kingdomChange:"Change", kingdomStart:"Starting rank", kingdomNew:"New", kingdomRounds:"Nomads · 3 daily rankings",
+    nomadsFinal:"Definitive Final Score", kingdom:"Kingdom League", kingdomChange:"Change", kingdomStart:"Rank at Nomads close", kingdomNew:"New", kingdomRounds:"Nomads · 3 daily rankings",
     history:"Event history", historyDay:"Day", bloodcrowsCut:"Medal cut", bloodcrowsCuts:"{event} · {count} medal cuts", historyPoints:"points", historyThreeDays:"3 daily rankings", fissure:"Fissure", base:"Fissure base points", squads:"Fissure squads",
     pending:"No Dark Lords records have been published here yet.",
     title:"Dark Lords | Alliance Rankings", back:"Back to OTAN Imperial", eyebrow:"Alliance rankings",
@@ -445,7 +445,7 @@ const copy = {
   },
   es: {
     classification:"Clasificación", pageNote:"Diseño OTAN Imperial · Clasificación de la alianza",
-    nomadsFinal:"Puntaje Final Definitivo", kingdom:"Liga de Reino", kingdomChange:"Cambio", kingdomStart:"Puesto inicial", kingdomNew:"Nuevo", kingdomRounds:"Nómadas · 3 clasificaciones diarias",
+    nomadsFinal:"Puntaje Final Definitivo", kingdom:"Liga de Reino", kingdomChange:"Cambio", kingdomStart:"Puesto al cierre de Nómadas", kingdomNew:"Nuevo", kingdomRounds:"Nómadas · 3 clasificaciones diarias",
     history:"Historial de eventos", historyDay:"Día", bloodcrowsCut:"Corte de medallas", bloodcrowsCuts:"{event} · {count} cortes de medallas", historyPoints:"puntos", historyThreeDays:"3 clasificaciones diarias", fissure:"Fisura", base:"Puntos base Fisura", squads:"Escuadrones Fisura",
     pending:"Aún no hay registros publicados de Dark Lords en este apartado.",
     title:"Dark Lords | Clasificación de la alianza", back:"Volver a OTAN Imperial", eyebrow:"Clasificación de la alianza",
@@ -488,17 +488,14 @@ function rankKingdomMedals(medals) {
   });
 }
 
-let kingdomStart = new Map();
-for (const [cutIndex, {players}] of bloodcrowsCuts.entries()) {
+const kingdomStart = new Map(rankKingdomMedals(kingdomMedals).map(({name, rank, points}) => [name, {rank, points}]));
+for (const {players} of bloodcrowsCuts) {
   players.forEach(([name], index) => {
     const counts = kingdomMedals.get(name) ?? Array(kingdomWeights.length).fill(0);
     counts[3 + Math.min(leagueNames.length - 1, Math.floor(index / 13))]++;
     if (index < 3) counts[index]++;
     kingdomMedals.set(name, counts);
   });
-  if (cutIndex === 0) {
-    kingdomStart = new Map(rankKingdomMedals(kingdomMedals).map(({name, rank, points}) => [name, {rank, points}]));
-  }
 }
 const kingdomEntries = rankKingdomMedals(kingdomMedals);
 const number = value => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
