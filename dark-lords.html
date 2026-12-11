@@ -93,7 +93,7 @@ footer{padding:12px;font:13px Arial,sans-serif}
 </head>
 <body>
 <main>
-<header class="page-banner"><h1>Dark Lords <span class="banner-divider">|</span> <span id="banner-event">Nomads</span> <span aria-hidden="true">·</span> <span id="banner-view" data-copy="classification">Rankings</span></h1></header>
+<header class="page-banner"><h1>Dark Lords <span class="banner-divider">|</span> <span id="banner-context"><span id="banner-event">Nomads</span> <span aria-hidden="true">·</span></span> <span id="banner-view" data-copy="classification">Rankings</span></h1></header>
 <div class="page-note" data-copy="pageNote">OTAN Imperial layout · Alliance rankings</div>
 <nav class="page-nav" aria-label="Page navigation">
 <div class="views">
@@ -534,7 +534,7 @@ function rankingRows(players, total, event, query) {
 function render() {
   const t = copy[language];
   const event = eventSelect.value;
-  byId("banner-event").textContent = currentView === "kingdom" ? t.nomads + " + " + t.bloodcrows : t[event];
+  byId("banner-event").textContent = t[event];
   const players = imports.get(event) ?? published[event] ?? [];
   const total = players.reduce((sum, [, points]) => sum + points, 0);
   const active = players.filter(([, points]) => points > 0).length;
@@ -633,7 +633,8 @@ function setView(view) {
   byId("kingdom-panel").hidden = !kingdom;
   byId("section-panel").hidden = view === "ranking" || kingdom;
   byId("banner-view").textContent = copy[language][kingdom ? "kingdom" : "classification"];
-  byId("banner-event").textContent = kingdom ? copy[language].nomads + " + " + copy[language].bloodcrows : copy[language][eventSelect.value];
+  byId("banner-context").hidden = kingdom;
+  byId("banner-event").textContent = copy[language][eventSelect.value];
   if (kingdom) renderKingdomLeague();
   byId("nomads-history").hidden = view !== "history";
   byId("section-pending").hidden = view === "history";
