@@ -511,6 +511,7 @@ const kingdomStart = new Map(rankKingdomMedals(kingdomMedals).map(({name, rank, 
 published.samurai.forEach(([name], index) => {
   const counts = kingdomMedals.get(name) ?? Array(kingdomWeights.length).fill(0);
   counts[3 + Math.min(leagueNames.length - 1, Math.floor(index / 13))]++;
+  if (index < 3) counts[index]++;
   kingdomMedals.set(name, counts);
 });
 const kingdomEntries = rankKingdomMedals(kingdomMedals);
