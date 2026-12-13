@@ -115,8 +115,8 @@ footer{padding:12px;font:13px Arial,sans-serif}
 <div class="tools">
 <input id="search" type="search" autocomplete="off" aria-label="Search player">
 <select id="event" aria-label="Event">
-<option value="samurai" data-copy="samurai" selected>Samurai</option>
-<option value="nomads" data-copy="nomads">Nomads</option>
+<option value="samurai" data-copy="samurai">Samurai</option>
+<option value="nomads" data-copy="nomads" selected>Nomads</option>
 <option value="foreign" data-copy="foreign">Foreign Lords</option>
 <option value="bloodcrows" data-copy="bloodcrows">Bloodcrows</option>
 </select>
@@ -416,6 +416,12 @@ footer{padding:12px;font:13px Arial,sans-serif}
 <details class="history-event" id="bloodcrows-history">
 <summary data-copy="bloodcrows">Bloodcrows</summary>
 </details>
+<details class="history-event" id="samurai-history">
+<summary data-copy="samurai">Samurai</summary>
+</details>
+<details class="history-event" id="current-nomads-history">
+<summary data-copy="nomads">Nomads</summary>
+</details>
 </div></section>
 <section class="hero" aria-label="Dark Lords">
 <canvas id="siege" aria-hidden="true"></canvas>
@@ -428,12 +434,13 @@ footer{padding:12px;font:13px Arial,sans-serif}
 <script id="bloodcrows-results" type="application/json">[{"date":"2026-12-08","players":[["Ghostty",343825775],["Petja max",316139004],["Niki3",226854816],["-Ares-",201528588],["sanchez",193741636],["saldaisn",144540834],["Devils castle",142322151],["okolutn",135313616],["V Jani",125708392],["XMakosHUNX",125633502],["KING1",105674298],["rikkoberto",93011046],["xX-Samuel-Xx",72542326],["Bond kapitany",36035245],["General Israel",19627012],["dabunor",9484864],["Cache",9281238],["G.G.",9162682],["SULTHAN ASHIQ",7847732],["calvinasv13",5807798],["atila-a-hun",0],["turob",0],["Kistündér",0],["chucky53",0],["Attila M",0],["sziamiaú",0],["DubZero",0],["-Zsizinátor-",0],["VinkeL",0],["pasy",0],["Lord Jason O.",0],["ana c",0],["Félix Gabriel",0],["ATANKWADI",0],["KING OF HELL",0],["Leo Jordanio",0],["Sárkányfiú",0],["RYU-KEN",0],["Abdou ..",0],["yemineni",0],["toni48",0],["Alycor",0],["- KING SCAR -",0],["Darkness",0],["Stefano",0],["Galba",0],["Kennu",0],["BBQ",0],["Alastor",0],["-PIKACHU-",0],["papajon",0],["sakiai",0],["hola hijo",0],["Csingiling",0],["Darius Imper",0],["Tigre",0],["Marele Mihai",0],["Castel name",0],["O T A N",0],["Neja",0],["-Barines-",0],["Bruno Rey",0],["Gamer366",0],["Csabolat1112",0],["kvalitak",0]]},{"date":"2026-12-09","players":[["Ghostty",635641546],["-Ares-",544932676],["Petja max",402337054],["saldaisn",295712557],["Niki3",270890184],["rikkoberto",265526632],["V Jani",245361004],["Marele Mihai",197912742],["sanchez",193741636],["okolutn",191512929],["XMakosHUNX",187615758],["General Israel",185377117],["Tigre",158904248],["Devils castle",142322151],["hola hijo",114096149],["KING1",105674298],["xX-Samuel-Xx",96075876],["-Barines-",71319262],["VinkeL",39627906],["Bond kapitany",36035245],["G.G.",35334615],["SULTHAN ASHIQ",17181827],["Castel name",10609565],["dabunor",9484864],["Gamer366",9320396],["Cache",9281238],["RYU-KEN",8866240],["calvinasv13",5807798],["atila-a-hun",0],["turob",0],["Kistündér",0],["chucky53",0],["Attila M",0],["sziamiaú",0],["DubZero",0],["-Zsizinátor-",0],["Lord Jason O.",0],["pasy",0],["ana c",0],["ATANKWADI",0],["Félix Gabriel",0],["KING OF HELL",0],["Sárkányfiú",0],["Leo Jordanio",0],["yemineni",0],["Abdou ..",0],["toni48",0],["Alycor",0],["- KING SCAR -",0],["Darkness",0],["Stefano",0],["Galba",0],["Kennu",0],["BBQ",0],["Alastor",0],["papajon",0],["-PIKACHU-",0],["sakiai",0],["Csingiling",0],["Darius Imper",0],["O T A N",0],["Neja",0],["Bruno Rey",0],["Csabolat1112",0],["kvalitak",0]]},{"date":"2026-12-10","players":[["Ghostty",742163312],["-Ares-",682384558],["rikkoberto",482882318],["Petja max",402337054],["saldaisn",372534593],["V Jani",362812490],["Niki3",270890184],["okolutn",259967797],["General Israel",240608264],["Devils castle",233482482],["hola hijo",209356322],["Marele Mihai",197912742],["sanchez",193741636],["XMakosHUNX",187615758],["KING1",183439090],["atila-a-hun",164466454],["-Barines-",159185971],["Tigre",158904248],["xX-Samuel-Xx",101486195],["Bond kapitany",54575169],["G.G.",40479383],["VinkeL",39627906],["ATANKWADI",32578178],["Gamer366",27051016],["SULTHAN ASHIQ",25768485],["Castel name",19703286],["calvinasv13",11700746],["dabunor",9484864],["Cache",9281238],["RYU-KEN",8866240],["turob",0],["Kistündér",0],["chucky53",0],["Attila M",0],["sziamiaú",0],["DubZero",0],["-Zsizinátor-",0],["Lord Jason O.",0],["pasy",0],["ana c",0],["Félix Gabriel",0],["KING OF HELL",0],["Sárkányfiú",0],["Leo Jordanio",0],["yemineni",0],["Abdou ..",0],["toni48",0],["- KING SCAR -",0],["Darkness",0],["Alycor",0],["Stefano",0],["Galba",0],["Kennu",0],["BBQ",0],["Alastor",0],["papajon",0],["sakiai",0],["-PIKACHU-",0],["Csingiling",0],["Darius Imper",0],["O T A N",0],["Neja",0],["Bruno Rey",0],["Csabolat1112",0],["kvalitak",0]]}]</script>
 <script id="bloodcrows-final" type="application/json">{"date":"2026-12-10","players":[["Ghostty",997455300],["-Ares-",880692548],["rikkoberto",482882318],["Petja max",402337054],["V Jani",377500555],["saldaisn",372534593],["Niki3",270890184],["okolutn",267076134],["General Israel",240608264],["Devils castle",233482482],["hola hijo",209356322],["Marele Mihai",197912742],["sanchez",193741636],["XMakosHUNX",187615758],["KING1",183439090],["atila-a-hun",164466454],["-Barines-",159185971],["Tigre",158904248],["xX-Samuel-Xx",101486195],["ATANKWADI",94617596],["Bond kapitany",54575169],["G.G.",40479383],["VinkeL",39627906],["Gamer366",27051016],["SULTHAN ASHIQ",25768485],["Castel name",19703286],["calvinasv13",11700746],["dabunor",9484864],["Cache",9281238],["RYU-KEN",8866240],["Kistündér",0],["turob",0],["chucky53",0],["Attila M",0],["sziamiaú",0],["DubZero",0],["-Zsizinátor-",0],["Lord Jason O.",0],["pasy",0],["ana c",0],["Félix Gabriel",0],["KING OF HELL",0],["Sárkányfiú",0],["Leo Jordanio",0],["yemineni",0],["Abdou ..",0],["toni48",0],["Darkness",0],["- KING SCAR -",0],["Alycor",0],["Stefano",0],["Galba",0],["sakiai",0],["BBQ",0],["Kennu",0],["Alastor",0],["-PIKACHU-",0],["papajon",0],["Csingiling",0],["Darius Imper",0],["O T A N",0],["Neja",0],["Bruno Rey",0],["Csabolat1112",0],["kvalitak",0]]}</script>
 <script id="samurai-final" type="application/json">{"date":"2026-12-11","players":[["Niki3",2195742],["XMakosHUNX",1040852],["turob",923685],["DubZero",914806],["Attila M",903256],["Sárkányfiú",833683],["-Ares-",830211],["Csingiling",434703],["Bond kapitany",348140],["atila-a-hun",339026],["chucky53",337301],["Ghostty",322730],["saldaisn",310990],["Kistündér",268897],["General Israel",244245],["Petja max",206958],["toni48",201349],["KING1",191457],["dabunor",187715],["Neja",168476],["ana c",138288],["rikkoberto",132023],["V Jani",128340],["-Barines-",125401],["okolutn",124170],["sakiai",117159],["Kennu",113210],["sanchez",99183],["ATANKWADI",98033],["KING OF HELL",78294],["xX-Samuel-Xx",70850],["Félix Gabriel",58060],["SULTHAN ASHIQ",50929],["-PIKACHU-",41360],["BBQ",33554],["Stefano",33155],["Darkness",32943],["RYU-KEN",32488],["VinkeL",29867],["yemineni",27322],["Galba",26022],["calvinasv13",25162],["G.G.",25057],["Csabolat1112",18257],["Bruno Rey",15033],["O T A N",10065],["pasy",6133],["Tigre",5832],["hola hijo",5055],["Devils castle",4240],["Darius Imper",1830],["Castel name",1563],["sziamiaú",0],["-Zsizinátor-",0],["Lord Jason O.",0],["Leo Jordanio",0],["Abdou ..",0],["- KING SCAR -",0],["Alycor",0],["Alastor",0],["papajon",0],["Cache",0],["Marele Mihai",0],["Gamer366",0],["kvalitak",0]]}</script>
+<script id="current-nomads-cut" type="application/json">{"date":"2026-12-12","players":[["ATANKWADI",8473745],["Sárkányfiú",6626533],["ana c",4372662],["General Israel",3111143],["V Jani",2589728],["rikkoberto",2151933],["Neja",1987966],["Niki3",1942710],["saldaisn",1942339],["Attila M",1896462],["Csingiling",1881477],["Petja max",1763276],["Marele Mihai",1655393],["Félix Gabriel",1577616],["Bond kapitany",842776],["Darkness",745054],["RYU-KEN",578273],["BBQ",546405],["Kennu",533819],["KING OF HELL",465262],["sakiai",408206],["-Ares-",374503],["Ghostty",275289],["DubZero",181588],["chucky53",175873],["okolutn",155275],["pasy",131886],["VinkeL",117334],["dabunor",111843],["sanchez",110073],["Csabolat1112",105982],["xX-Samuel-Xx",103527],["G.G.",81146],["Kistündér",74380],["KING1",26360],["toni48",13125],["Galba",12704],["Tigre",4663],["turob",3321],["hola hijo",2647],["-Zsizinátor-",2266],["XMakosHUNX",2262],["O T A N (166.00)",166],["atila-a-hun",0],["sziamiaú",0],["Lord Jason O.",0],["calvinasv13",0],["Leo Jordanio",0],["yemineni",0],["Abdou ..",0],["- KING SCAR -",0],["Alycor",0],["Stefano",0],["Alastor",0],["Devils castle",0],["papajon",0],["-PIKACHU-",0],["Cache",0],["Darius Imper",0],["Castel name",0],["-Barines-",0],["Bruno Rey",0],["SULTHAN ASHIQ",0],["Gamer366",0],["kvalitak",0]]}</script>
 <script id="kingdom-medals" type="application/json">[["saldaisn",[1,1,1,3,0,0,0,0]],["turob",[2,0,0,2,0,1,0,0]],["ana c",[0,0,2,3,0,0,0,0]],["DubZero",[0,1,0,3,0,0,0,0]],["Sárkányfiú",[0,1,0,3,0,0,0,0]],["Bond kapitany",[0,0,0,3,0,0,0,0]],["Félix Gabriel",[0,0,0,3,0,0,0,0]],["General Israel",[0,0,0,3,0,0,0,0]],["Ghostty",[0,0,0,3,0,0,0,0]],["V Jani",[0,0,0,3,0,0,0,0]],["Cache",[0,0,0,2,1,0,0,0]],["Darkness",[0,0,0,2,0,1,0,0]],["Neja",[0,0,0,1,2,0,0,0]],["Petja max",[0,0,0,1,2,0,0,0]],["sakiai",[0,0,0,1,2,0,0,0]],["rikkoberto",[0,0,0,2,0,0,1,0]],["Csabolat1112",[0,0,0,0,3,0,0,0]],["Kennu",[0,0,0,0,3,0,0,0]],["yemineni",[0,0,0,0,3,0,0,0]],["Attila M",[0,0,0,1,1,0,1,0]],["chucky53",[0,0,0,0,2,1,0,0]],["Csingiling",[0,0,0,0,2,1,0,0]],["okolutn",[0,0,0,0,2,1,0,0]],["Tigre",[0,0,0,0,2,1,0,0]],["xX-Samuel-Xx",[0,0,0,0,2,1,0,0]],["G.G.",[0,0,0,0,1,2,0,0]],["KING1",[0,0,0,0,2,0,1,0]],["toni48",[0,0,0,0,1,2,0,0]],["BBQ",[0,0,0,0,0,3,0,0]],["Bruno Rey",[0,0,0,0,0,3,0,0]],["calvinasv13",[0,0,0,0,0,3,0,0]],["Stefano",[0,0,0,0,1,1,1,0]],["SULTHAN ASHIQ",[0,0,0,0,2,0,0,0]],["dabunor",[0,0,0,0,0,2,1,0]],["hola hijo",[0,0,0,0,1,0,2,0]],["Kistündér",[0,0,0,0,0,2,1,0]],["Niki3",[0,0,0,0,1,1,0,1]],["pasy",[0,0,0,0,1,0,2,0]],["sziamiaú",[0,0,0,0,0,2,1,0]],["VinkeL",[0,0,0,0,0,2,1,0]],["atila-a-hun",[0,0,0,0,0,1,2,0]],["RYU-KEN",[0,0,0,0,1,0,1,1]],["XMakosHUNX",[0,0,0,0,0,1,2,0]],["-Barines-",[0,0,0,0,0,2,0,0]],["sanchez",[0,0,0,0,0,2,0,0]],["Castel name",[0,0,0,0,0,1,1,1]],["Devils castle",[0,0,0,0,0,0,3,0]],["Galba",[0,0,0,0,0,1,1,1]],["Marele Mihai",[0,0,0,0,0,1,1,1]],["Lord Jason O.",[0,0,0,0,1,0,0,1]],["Alastor",[0,0,0,0,0,0,2,1]],["ATANKWADI",[0,0,0,0,0,0,2,1]],["Darius Imper",[0,0,0,0,0,0,2,1]],["Gamer366",[0,0,0,0,0,0,2,0]],["O T A N",[0,0,0,0,0,0,2,0]],["- KING SCAR -",[0,0,0,0,0,0,1,2]],["-Ares-",[0,0,0,0,0,0,1,2]],["-Zsizinátor-",[0,0,0,0,0,0,1,2]],["Alycor",[0,0,0,0,0,0,1,2]],["KING OF HELL",[0,0,0,0,0,0,1,2]],["kvalitak",[0,0,0,0,0,0,1,2]],["-PIKACHU-",[0,0,0,0,0,0,0,3]],["papajon",[0,0,0,0,0,0,0,3]],["Abdou ..",[0,0,0,0,0,0,0,2]],["Leo Jordanio",[0,0,0,0,0,0,0,2]],["Inez",[0,0,0,0,0,0,0,1]],["Румен Миронов",[0,0,0,0,0,0,0,1]]]</script>
 <script>
 const copy = {
   en: {
     classification:"Rankings", pageNote:"OTAN Imperial layout · Alliance rankings",
-    bloodcrowsFinal:"Final Bloodcrows score", nomadsFinal:"Definitive Final Score", kingdom:"Kingdom League", kingdomChange:"Position<br>Change", kingdomStart:"Rank at Bloodcrows close", kingdomNew:"New", samuraiFinal:"Final Samurai score",
+    bloodcrowsFinal:"Final Bloodcrows score", nomadsFinal:"Definitive Final Score", kingdom:"Kingdom League", kingdomChange:"Position<br>Change", kingdomStart:"Rank at Samurai close", kingdomNew:"New", samuraiFinal:"Final Samurai score",
     history:"Event history", historyDay:"Day", bloodcrowsCut:"Medal cut", historyPoints:"points", historyThreeDays:"3 daily rankings", fissure:"Fissure", base:"Fissure base points", squads:"Fissure squads",
     pending:"No Dark Lords records have been published here yet.",
     title:"Dark Lords | Alliance Rankings", back:"Back to OTAN Imperial", eyebrow:"Alliance rankings",
@@ -449,7 +456,7 @@ const copy = {
   },
   es: {
     classification:"Clasificación", pageNote:"Diseño OTAN Imperial · Clasificación de la alianza",
-    bloodcrowsFinal:"Puntaje final de Cuervos", nomadsFinal:"Puntaje Final Definitivo", kingdom:"Liga de Reino", kingdomChange:"Cambio de<br>posición", kingdomStart:"Puesto al cierre de Cuervos", kingdomNew:"Nuevo", samuraiFinal:"Puntaje final de Samuráis",
+    bloodcrowsFinal:"Puntaje final de Cuervos", nomadsFinal:"Puntaje Final Definitivo", kingdom:"Liga de Reino", kingdomChange:"Cambio de<br>posición", kingdomStart:"Puesto al cierre de Samuráis", kingdomNew:"Nuevo", samuraiFinal:"Puntaje final de Samuráis",
     history:"Historial de eventos", historyDay:"Día", bloodcrowsCut:"Corte de medallas", historyPoints:"puntos", historyThreeDays:"3 clasificaciones diarias", fissure:"Fisura", base:"Puntos base Fisura", squads:"Escuadrones Fisura",
     pending:"Aún no hay registros publicados de Dark Lords en este apartado.",
     title:"Dark Lords | Clasificación de la alianza", back:"Volver a OTAN Imperial", eyebrow:"Clasificación de la alianza",
@@ -471,16 +478,22 @@ const file = byId("file");
 const bloodcrowsCuts = JSON.parse(byId("bloodcrows-results").textContent);
 const samuraiFinal = JSON.parse(byId("samurai-final").textContent);
 const bloodcrowsFinal = JSON.parse(byId("bloodcrows-final").textContent);
+const currentNomadsCut = JSON.parse(byId("current-nomads-cut").textContent);
+const previousNomads = JSON.parse(byId("published").textContent);
 const published = {
-  nomads: JSON.parse(byId("published").textContent),
+  nomads: currentNomadsCut.players,
   bloodcrows: bloodcrowsFinal.players,
   samurai: samuraiFinal.players
 };
-const nomadsPodium = new Map(published.nomads.slice(0, 3).map(([name], index) => [name, index + 1]));
+const nomadsPodium = new Map(previousNomads.slice(0, 3).map(([name], index) => [name, index + 1]));
 const samuraiBadges = new Map([...nomadsPodium.keys()].map(name => [name, "EX TOP"]));
 published.bloodcrows.slice(0, 3).forEach(([name], index) => {
   const streak = nomadsPodium.has(name) ? " (F)" : "";
   samuraiBadges.set(name, "TOP " + (index + 1) + " LAST EVENT" + streak);
+});
+const nomadsBadges = new Map(published.bloodcrows.slice(0, 3).map(([name]) => [name, "EX TOP"]));
+published.samurai.slice(0, 3).forEach(([name], index) => {
+  nomadsBadges.set(name, "TOP " + (index + 1) + " LAST EVENT");
 });
 const imports = new Map();
 const leagueNames = ["diamond", "gold", "silver", "bronze", "iron"];
@@ -499,7 +512,7 @@ function rankKingdomMedals(medals) {
   });
 }
 
-for (const {players} of bloodcrowsCuts) {
+function awardKingdomCut(players) {
   players.forEach(([name], index) => {
     const counts = kingdomMedals.get(name) ?? Array(kingdomWeights.length).fill(0);
     counts[3 + Math.min(leagueNames.length - 1, Math.floor(index / 13))]++;
@@ -507,13 +520,10 @@ for (const {players} of bloodcrowsCuts) {
     kingdomMedals.set(name, counts);
   });
 }
+for (const {players} of bloodcrowsCuts) awardKingdomCut(players);
+awardKingdomCut(published.samurai);
 const kingdomStart = new Map(rankKingdomMedals(kingdomMedals).map(({name, rank, points}) => [name, {rank, points}]));
-published.samurai.forEach(([name], index) => {
-  const counts = kingdomMedals.get(name) ?? Array(kingdomWeights.length).fill(0);
-  counts[3 + Math.min(leagueNames.length - 1, Math.floor(index / 13))]++;
-  if (index < 3) counts[index]++;
-  kingdomMedals.set(name, counts);
-});
+awardKingdomCut(published.nomads);
 const kingdomEntries = rankKingdomMedals(kingdomMedals);
 const number = value => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 let language = "en";
@@ -527,7 +537,8 @@ function rankingRows(players, total, event, query) {
   const t = copy[language];
   const visible = players.map(([name, points], index) => {
     const lastRank = event === "bloodcrows" ? nomadsPodium.get(name) : undefined;
-    const badge = event === "samurai" ? samuraiBadges.get(name)
+    const badge = event === "nomads" ? nomadsBadges.get(name)
+      : event === "samurai" ? samuraiBadges.get(name)
       : lastRank ? "TOP " + lastRank + " LAST EVENT" : undefined;
     const displayName = badge ? name + " " + badge : name;
     return {displayName, points, index};
@@ -582,7 +593,7 @@ function render() {
   }
   byId("ranking").replaceChildren(...rows);
   byId("status").textContent = importError ? t.badCsv
-    : imports.has(event) ? t.imported : event === "nomads" ? t.nomadsFinal
+    : imports.has(event) ? t.imported : event === "nomads" ? t.bloodcrowsCut + " 1"
     : event === "bloodcrows" ? t.bloodcrowsFinal : event === "samurai" ? t.samuraiFinal : "";
 }
 
@@ -663,15 +674,16 @@ for (const button of viewButtons) {
   button.addEventListener("click", () => setView(button.dataset.view));
 }
 
-function renderBloodcrowsHistory() {
+function renderEventHistory(event, historyId, snapshots) {
   const t = copy[language];
-  const history = byId("bloodcrows-history");
+  const history = byId(historyId);
   const header = byId("ranking").closest("table").tHead;
-  [...bloodcrowsCuts, bloodcrowsFinal].forEach(({date, players}, index) => {
+  snapshots.forEach(({date, players, label}, index) => {
     const existing = history.querySelectorAll(".history-day")[index];
     const day = existing ?? document.createElement("details");
     if (!existing) {
       day.className = "history-day";
+      day.dataset.event = event;
       const summary = document.createElement("summary");
       const scroll = document.createElement("div");
       scroll.className = "scroll";
@@ -681,12 +693,11 @@ function renderBloodcrowsHistory() {
       history.append(day);
     }
     const total = players.reduce((sum, [, points]) => sum + points, 0);
-    const label = index < bloodcrowsCuts.length ? t.bloodcrowsCut + " " + (index + 1) : t.bloodcrowsFinal;
     day.querySelector("summary").textContent =
       label + " · " + date + " · " + number(total) + " " + t.historyPoints;
     const table = day.querySelector("table");
     table.replaceChildren(header.cloneNode(true));
-    table.createTBody().append(...rankingRows(players, total, "bloodcrows", ""));
+    table.createTBody().append(...rankingRows(players, total, event, ""));
   });
 }
 
@@ -707,7 +718,7 @@ function renderHistoryImages() {
     context.fillRect(0, 0, width, rowHeight);
     context.fillStyle = "#fff";
     context.font = "bold 14px Arial";
-    const event = day.closest("#bloodcrows-history") ? "bloodcrows" : "nomads";
+    const event = day.dataset.event ?? "nomads";
     context.fillText("Dark Lords · " + copy[language][event] + " · " + day.querySelector("summary").textContent, 10, rowHeight / 2);
     for (const [rowIndex, row] of Array.from(table.rows).entries()) {
       let left = 0;
@@ -748,7 +759,12 @@ function setLanguage(next) {
   search.setAttribute("aria-label", t.search);
   eventSelect.setAttribute("aria-label", t.event);
   file.setAttribute("aria-label", t.csv);
-  renderBloodcrowsHistory();
+  renderEventHistory("bloodcrows", "bloodcrows-history", [
+    ...bloodcrowsCuts.map((cut, index) => ({...cut, label: t.bloodcrowsCut + " " + (index + 1)})),
+    {...bloodcrowsFinal, label: t.bloodcrowsFinal}
+  ]);
+  renderEventHistory("samurai", "samurai-history", [{...samuraiFinal, label: t.samuraiFinal}]);
+  renderEventHistory("nomads", "current-nomads-history", [{...currentNomadsCut, label: t.bloodcrowsCut + " 1"}]);
   renderHistoryImages();
   setView(currentView);
   byId("motion").textContent = playing ? t.pause : t.play;
