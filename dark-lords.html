@@ -654,8 +654,8 @@ const fireLeagueNames = ["diamond-fire","diamond","gold","silver","bronze"];
 const fireWeights = [5,3,2,15,10,7,5,3];
 // January 2027 honorary titles, independent of medals and event-podium badges.
 const januaryLeagueTitles = new Map([
-  ["Ghostty","DARK LORD LEAGUE CHAMPION"],
-  ["saldaisn","DARK LORD LEAGUE SUBCHAMPION"]
+  ["Ghostty","DARK LEAGUE CHAMPION"],
+  ["saldaisn","DARK LEAGUE RUNNER-UP"]
 ]);
 function addLeagueTitle(cell, title) {
   if (title) cell.append(" " + title);
@@ -749,7 +749,7 @@ function rankingRows(players, total, event, query, upcoming = false, historicalB
       (language === "es" ? share.replace(".", ",") : share) + "%",
       points > 0 ? t.active : t.zero
     ]) row.insertCell().textContent = value;
-    addLeagueTitle(row.cells[1], leagueTitle);
+    if (leagueTitle) row.cells[1].append(" · " + leagueTitle);
     return row;
   });
 }
