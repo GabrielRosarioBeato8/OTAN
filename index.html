@@ -353,7 +353,7 @@ const monthLabel=month=>new Intl.DateTimeFormat('es-DO',{month:'long',year:'nume
 const escapeLeagueName=name=>name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function kingdomMedalIcon(tier,index){
  if(index<3)return `<span class="monthly-podium-emblem top-${index+1}"><img src="${podiumEmblems[index]}" alt="" width="26" height="26"></span>`;
- if(tier==="DIAMANTE"&&fireSeason(monthPicker.value))return `<span class="fire-medal-icon"><span class="monthly-medal-icon medal-diamante"><i></i></span></span>`;
+
  return `<span class="monthly-medal-icon medal-${tier.toLowerCase()}" aria-hidden="true"><i></i></span>`;
 }
 function kingdomMedal(tier,index,count){
