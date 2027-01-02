@@ -85,8 +85,7 @@ footer{padding:12px;font:13px Arial,sans-serif}
 .kingdom-table .kingdom-medal small{color:#203b58;font:700 11px/1.1 Arial,sans-serif}
 .kingdom-table th .kingdom-medal small{color:#fff;font-size:9px}
 .kingdom-table td:last-child{font-weight:bold;color:#203b58}
-.league-title-badge{display:block;width:fit-content;max-width:100%;margin-top:2px;padding:2px 4px;font:700 9px/1.15 Arial,sans-serif;letter-spacing:.15px;border-radius:3px;white-space:normal;color:#653900;background:#ffeb9e;border:1px solid #b67c20}
-.league-title-badge.subchampion{color:#233649;background:#e6edf5;border-color:#8998ac}
+
 .former-members{margin:14px 0 0;border:1px solid var(--line);border-radius:3px}.former-members>summary{cursor:pointer;font:bold 14px Arial,sans-serif;color:var(--blue);background:#e8f1f9;padding:12px}.former-members[open]>summary{border-bottom:1px solid var(--line)}.former-members .scroll{padding:4px 7px 8px}.former-members table th:nth-child(3){width:7%}
 #nomads-history .history-image{display:block;width:100%;min-width:660px;height:auto}
 #nomads-history .history-image + table{position:absolute;width:1px;min-width:0;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -659,11 +658,7 @@ const januaryLeagueTitles = new Map([
   ["saldaisn","DARK LORD LEAGUE SUBCHAMPION"]
 ]);
 function addLeagueTitle(cell, title) {
-  if (!title) return;
-  const badge = document.createElement("span");
-  badge.className = "league-title-badge" + (title.endsWith("SUBCHAMPION") ? " subchampion" : "");
-  badge.textContent = title;
-  cell.append(badge);
+  if (title) cell.append(" " + title);
 }
 const imports = new Map();
 const leagueNames = ["diamond", "gold", "silver", "bronze", "iron"];
@@ -964,13 +959,7 @@ function renderHistoryImages() {
         context.fillStyle = style.color;
         context.font = style.fontWeight + " 13px Arial";
         context.textAlign = index === 1 ? "left" : "center";
-        const titleBadge=cell.querySelector(".league-title-badge");
-        if (titleBadge) {
-          context.fillText(cell.firstChild.textContent,left+8,top+8,columnWidth-12);
-          context.font="bold 9px Arial";
-          context.fillStyle=titleBadge.classList.contains("subchampion")?"#233649":"#653900";
-          context.fillText(titleBadge.textContent,left+8,top+20,columnWidth-12);
-        } else context.fillText(cell.textContent, left + (index === 1 ? 8 : columnWidth / 2), top + rowHeight / 2, columnWidth - 12);
+        context.fillText(cell.textContent, left + (index === 1 ? 8 : columnWidth / 2), top + rowHeight / 2, columnWidth - 12);
         left += columnWidth;
       }
     }
