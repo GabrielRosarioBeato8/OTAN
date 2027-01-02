@@ -39,7 +39,7 @@ th{background:#182e47;color:white;font-size:12px;text-align:center;padding:8px 5
 td{font-size:13px;padding:5px 8px;height:27px;text-align:center}
 th:nth-child(2),td:nth-child(2){text-align:left;overflow-wrap:anywhere}
 td{font-variant-numeric:lining-nums tabular-nums}
-.diamond-fire{background:linear-gradient(90deg,#ff853d 0%,#cff2f8 30%,#cff2f8 70%,#ff853d 100%)}.diamond-fire td{background:transparent}.no-medal td{background:#c9975c}.fire-medal-icon{width:32px;height:29px;display:inline-block;vertical-align:middle}.diamond td{background:#cff2f8}.gold td{background:#ffe7a0}.silver td{background:#e1e8f1}.bronze td{background:#f5cfb6}.iron td{background:#c9975c}
+.diamond-fire{background:linear-gradient(90deg,#ff853d 0%,#cff2f8 30%,#cff2f8 70%,#ff853d 100%)}.diamond-fire td{background:transparent}.no-medal td{background:#c9975c}.fire-medal-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:30px;vertical-align:middle;isolation:isolate}.fire-medal-icon>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.fire-medal-icon>.monthly-medal-icon{position:relative;filter:drop-shadow(0 0 1px #173b53)}.diamond td{background:#cff2f8}.gold td{background:#ffe7a0}.silver td{background:#e1e8f1}.bronze td{background:#f5cfb6}.iron td{background:#c9975c}
 .top1 td:nth-child(-n+2){background:#ffff00;font-weight:bold}
 .top2 td:nth-child(-n+2){background:#cfd3da;font-weight:bold}
 .top3 td:nth-child(-n+2){background:#ffbf00;font-weight:bold}
@@ -794,7 +794,7 @@ function renderKingdomLeague(archive = false) {
     const label = count === undefined ? labels[index] : labels[index] + " ×" + count;
     const icon = index < 3
       ? '<span class="monthly-podium-emblem top-' + (index + 1) + '"><img src="' + podiumEmblems[index] + '" alt="" width="26" height="26"></span>'
-      : types[index-3] === "diamond-fire" ? '<svg class="fire-medal-icon" viewBox="0 0 44 40" aria-hidden="true"><path d="M22 1C27 9 31 10 30 16Q37 12 36 6C44 16 43 29 35 35Q22 44 9 35C1 29 0 17 8 9Q7 16 13 19C11 12 18 7 22 1Z" fill="#ed552b" stroke="#ad3920" stroke-width="1"/><path d="M22 9Q27 17 30 19L34 16Q38 30 29 36Q16 40 8 27L12 18L17 23Q17 15 22 9Z" fill="#ffbd4a"/><path d="M11 18L17 12H27L33 18L22 33Z" fill="#a8ebff" stroke="#166780" stroke-width="1.2"/><path d="M11 18H33M17 12L19 18L22 33L25 18L27 12M19 18L22 12L25 18" fill="none" stroke="#388eaf" stroke-width="1"/></svg>' : '<span class="monthly-medal-icon medal-' + types[index - 3] + '"><i></i></span>';
+      : types[index-3] === "diamond-fire" ? '<span class="fire-medal-icon"><svg viewBox="0 0 46 30" aria-hidden="true"><path d="M4 25C-1 20 2 12 6 6Q5 14 11 14C7 8 13 5 15 1Q15 8 19 10Q20 4 23 0Q24 7 28 10Q33 6 33 1C37 6 38 10 35 15Q41 12 40 6C45 13 49 21 42 26Q34 30 23 29Q12 30 4 25Z" fill="#ed532b" stroke="#b83922" stroke-width=".65"/><path d="M6 24Q2 18 8 12Q9 17 14 17Q12 10 17 7Q17 14 22 15Q24 8 26 6Q28 13 32 15Q35 13 36 10Q42 16 39 20Q44 22 40 25Q23 30 6 24Z" fill="#ffae38"/><path d="M9 25Q7 20 13 18Q17 22 19 16Q24 21 27 16Q31 23 35 18Q40 21 37 25Q23 28 9 25Z" fill="#ffe17c"/></svg><span class="monthly-medal-icon medal-diamond"><i></i></span></span>' : '<span class="monthly-medal-icon medal-' + types[index - 3] + '"><i></i></span>';
     return '<span class="kingdom-medal" role="img" aria-label="' + label + '" title="' + label + '">'
       + '<span class="kingdom-medal-icon" aria-hidden="true">' + icon + '</span>'
       + '<small aria-hidden="true">' + (count === undefined ? labels[index] : "×" + count) + '</small></span>';
